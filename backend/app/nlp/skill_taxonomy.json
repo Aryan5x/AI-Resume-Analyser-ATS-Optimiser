@@ -1,0 +1,2035 @@
+{
+ "version": "1.2.0",
+ "description": "Expandable skill taxonomy. Add a skill by adding 'Canonical Name': [aliases...] under a category. Aliases are matched case-insensitively unless the skill is listed in 'ambiguous'.",
+ "categories": {
+  "programming_languages": {
+   "label": "Programming Languages",
+   "type": "technical",
+   "skills": {
+    "Python": [
+     "python3",
+     "python 3"
+    ],
+    "Java": [
+     "core java",
+     "java 8",
+     "java 11",
+     "java 17",
+     "java 22"
+    ],
+    "JavaScript": [
+     "javascript",
+     "js",
+     "es6",
+     "ecmascript"
+    ],
+    "TypeScript": [
+     "ts"
+    ],
+    "C": [],
+    "C++": [
+     "cpp",
+     "c plus plus"
+    ],
+    "C#": [
+     "c sharp",
+     "csharp"
+    ],
+    "Go": [
+     "golang"
+    ],
+    "Rust": [],
+    "Kotlin": [],
+    "Swift": [],
+    "Objective-C": [
+     "objective c"
+    ],
+    "Ruby": [],
+    "PHP": [],
+    "Scala": [],
+    "R": [],
+    "MATLAB": [],
+    "Julia": [],
+    "Dart": [],
+    "Perl": [],
+    "Bash": [
+     "shell scripting",
+     "bash scripting",
+     "shell script"
+    ],
+    "PowerShell": [],
+    "SQL": [
+     "t-sql",
+     "tsql"
+    ],
+    "HTML": [
+     "html5"
+    ],
+    "CSS": [
+     "css3"
+    ],
+    "Solidity": [],
+    "Haskell": [],
+    "Elixir": [],
+    "Lua": [],
+    "Assembly": [
+     "assembly language"
+    ],
+    "VBA": [
+     "visual basic for applications"
+    ],
+    "COBOL": [],
+    "Fortran": [],
+    "ABAP": [],
+    "Groovy": [],
+    "Verilog": [],
+    "VHDL": [],
+    "LaTeX": []
+   }
+  },
+  "web_frameworks": {
+   "label": "Frameworks",
+   "type": "technical",
+   "skills": {
+    "React": [
+     "react.js",
+     "reactjs",
+     "react js"
+    ],
+    "Next.js": [
+     "nextjs",
+     "next js"
+    ],
+    "Angular": [
+     "angularjs",
+     "angular.js"
+    ],
+    "Vue.js": [
+     "vue",
+     "vuejs"
+    ],
+    "Svelte": [],
+    "Node.js": [
+     "nodejs",
+     "node js",
+     "node"
+    ],
+    "Express.js": [
+     "express",
+     "expressjs"
+    ],
+    "NestJS": [
+     "nest.js"
+    ],
+    "Django": [],
+    "Flask": [],
+    "FastAPI": [
+     "fast api"
+    ],
+    "Spring Boot": [
+     "springboot",
+     "spring-boot"
+    ],
+    "Spring": [
+     "spring framework",
+     "spring mvc"
+    ],
+    "Hibernate": [],
+    "ASP.NET": [
+     "asp.net core",
+     "asp .net"
+    ],
+    ".NET": [
+     "dotnet",
+     ".net core",
+     ".net framework"
+    ],
+    "Ruby on Rails": [
+     "rails"
+    ],
+    "Laravel": [],
+    "jQuery": [],
+    "Bootstrap": [],
+    "Tailwind CSS": [
+     "tailwind",
+     "tailwindcss"
+    ],
+    "Redux": [],
+    "GraphQL": [],
+    "gRPC": [],
+    "WebSocket": [
+     "websockets",
+     "socket.io"
+    ],
+    "React Native": [],
+    "Flutter": [],
+    "Electron": [],
+    "Three.js": [
+     "threejs"
+    ],
+    "PyQt": [
+     "pyqt5",
+     "pyqt6"
+    ],
+    "Qt": [],
+    "Streamlit": [],
+    "Gradio": [],
+    "Material UI": [
+     "mui"
+    ],
+    "Vite": [],
+    "Webpack": []
+   }
+  },
+  "ml_libraries": {
+   "label": "ML & Data Libraries",
+   "type": "technical",
+   "skills": {
+    "scikit-learn": [
+     "sklearn",
+     "scikit learn"
+    ],
+    "TensorFlow": [
+     "tensorflow 2",
+     "tf2"
+    ],
+    "PyTorch": [
+     "torch"
+    ],
+    "Keras": [],
+    "XGBoost": [],
+    "LightGBM": [],
+    "CatBoost": [],
+    "Pandas": [],
+    "NumPy": [],
+    "SciPy": [],
+    "Matplotlib": [],
+    "Seaborn": [],
+    "Plotly": [],
+    "OpenCV": [
+     "cv2",
+     "open cv"
+    ],
+    "MediaPipe": [],
+    "spaCy": [
+     "spacy"
+    ],
+    "NLTK": [],
+    "Hugging Face": [
+     "huggingface",
+     "hugging face transformers",
+     "transformers library"
+    ],
+    "LangChain": [],
+    "LlamaIndex": [],
+    "Sentence Transformers": [
+     "sentence-transformers",
+     "sbert"
+    ],
+    "Gensim": [],
+    "Statsmodels": [],
+    "JAX": [],
+    "ONNX": [],
+    "TensorRT": [],
+    "CUDA": [],
+    "MLflow": [],
+    "Kubeflow": [],
+    "Weights & Biases": [
+     "wandb"
+    ],
+    "DVC": [],
+    "Ollama": [],
+    "YOLO": [
+     "yolov5",
+     "yolov8"
+    ],
+    "Dask": [],
+    "Polars": [],
+    "PySpark": []
+   }
+  },
+  "ai_ml_concepts": {
+   "label": "AI / ML Concepts",
+   "type": "technical",
+   "skills": {
+    "Machine Learning": [
+     "ml",
+     "machine-learning"
+    ],
+    "Deep Learning": [
+     "dl",
+     "deep-learning"
+    ],
+    "Natural Language Processing": [
+     "nlp",
+     "natural language understanding"
+    ],
+    "Computer Vision": [
+     "cv",
+     "image processing",
+     "image recognition"
+    ],
+    "Generative AI": [
+     "genai",
+     "gen ai",
+     "generative models"
+    ],
+    "Large Language Models": [
+     "llm",
+     "llms",
+     "large language model"
+    ],
+    "Retrieval-Augmented Generation": [
+     "rag",
+     "retrieval augmented generation"
+    ],
+    "Prompt Engineering": [],
+    "Reinforcement Learning": [],
+    "Neural Networks": [
+     "neural network",
+     "ann",
+     "artificial neural networks"
+    ],
+    "Convolutional Neural Networks": [
+     "cnn",
+     "cnns",
+     "convolutional neural network"
+    ],
+    "Recurrent Neural Networks": [
+     "rnn",
+     "lstm",
+     "gru"
+    ],
+    "Transformers": [
+     "transformer models",
+     "attention mechanism",
+     "bert",
+     "gpt"
+    ],
+    "Time Series Analysis": [
+     "time series",
+     "forecasting"
+    ],
+    "Recommendation Systems": [
+     "recommender systems",
+     "recommendation engine",
+     "recommendation pipeline",
+     "recommender system"
+    ],
+    "Feature Engineering": [],
+    "Model Deployment": [
+     "model serving",
+     "ml deployment"
+    ],
+    "MLOps": [
+     "ml ops"
+    ],
+    "Statistics": [
+     "statistical analysis",
+     "statistical modeling"
+    ],
+    "Data Mining": [],
+    "Predictive Modeling": [
+     "predictive analytics",
+     "predictive models"
+    ],
+    "A/B Testing": [
+     "ab testing",
+     "a/b tests",
+     "experimentation"
+    ],
+    "Classification": [
+     "classification models"
+    ],
+    "Regression": [
+     "regression analysis",
+     "linear regression",
+     "logistic regression"
+    ],
+    "Clustering": [
+     "k-means"
+    ],
+    "Anomaly Detection": [],
+    "Sensor Fusion": [],
+    "Embeddings": [
+     "vector embeddings",
+     "word embeddings"
+    ],
+    "Vector Databases": [
+     "vector database",
+     "vector search"
+    ],
+    "Fine-tuning": [
+     "fine tuning",
+     "model fine-tuning",
+     "lora"
+    ],
+    "Speech Recognition": [
+     "asr"
+    ],
+    "Robotics": [],
+    "Edge AI": [
+     "on-device ml"
+    ]
+   }
+  },
+  "data_analytics": {
+   "label": "Data & Analytics",
+   "type": "technical",
+   "skills": {
+    "Data Analysis": [
+     "data analytics",
+     "analyzing data"
+    ],
+    "Data Visualization": [
+     "data viz",
+     "dashboards",
+     "dashboarding"
+    ],
+    "Data Engineering": [],
+    "ETL": [
+     "etl pipelines",
+     "extract transform load",
+     "elt"
+    ],
+    "Data Warehousing": [
+     "data warehouse"
+    ],
+    "Big Data": [],
+    "Apache Spark": [
+     "spark"
+    ],
+    "Hadoop": [
+     "hdfs",
+     "mapreduce"
+    ],
+    "Hive": [
+     "apache hive"
+    ],
+    "Apache Kafka": [
+     "kafka"
+    ],
+    "Apache Airflow": [
+     "airflow"
+    ],
+    "dbt": [
+     "data build tool"
+    ],
+    "Tableau": [],
+    "Power BI": [
+     "powerbi",
+     "power-bi"
+    ],
+    "Looker": [],
+    "Excel": [
+     "microsoft excel",
+     "ms excel",
+     "advanced excel"
+    ],
+    "Google Sheets": [],
+    "Snowflake": [],
+    "Databricks": [],
+    "BigQuery": [
+     "google bigquery"
+    ],
+    "Redshift": [
+     "amazon redshift"
+    ],
+    "SSIS": [],
+    "Informatica": [],
+    "Talend": [],
+    "Data Modeling": [
+     "data modelling",
+     "dimensional modeling"
+    ],
+    "Data Cleaning": [
+     "data cleansing",
+     "data wrangling",
+     "data preprocessing"
+    ],
+    "Business Intelligence": [
+     "bi"
+    ],
+    "Web Scraping": [
+     "beautifulsoup",
+     "scrapy",
+     "selenium scraping"
+    ],
+    "SAS": [],
+    "SPSS": [],
+    "Alteryx": [],
+    "Qlik": [
+     "qlikview",
+     "qlik sense"
+    ]
+   }
+  },
+  "databases": {
+   "label": "Databases",
+   "type": "technical",
+   "skills": {
+    "PostgreSQL": [
+     "postgres",
+     "postgre sql"
+    ],
+    "MySQL": [],
+    "SQLite": [],
+    "Oracle Database": [
+     "oracle db",
+     "oracle 11g",
+     "oracle 12c",
+     "oracle"
+    ],
+    "SQL Server": [
+     "mssql",
+     "ms sql server",
+     "microsoft sql server",
+     "ms sql",
+     "microsoft sql"
+    ],
+    "MongoDB": [
+     "mongo"
+    ],
+    "Redis": [],
+    "Cassandra": [
+     "apache cassandra"
+    ],
+    "DynamoDB": [],
+    "Elasticsearch": [
+     "elastic search",
+     "elk"
+    ],
+    "Firebase": [
+     "firestore",
+     "firebase realtime database"
+    ],
+    "Neo4j": [],
+    "MariaDB": [],
+    "H2": [
+     "h2 database",
+     "h2 memory"
+    ],
+    "NoSQL": [
+     "nosql databases"
+    ],
+    "Supabase": [],
+    "Pinecone": [],
+    "FAISS": [],
+    "ChromaDB": [
+     "chroma"
+    ],
+    "Database Design": [
+     "schema design",
+     "database schema"
+    ],
+    "PL/SQL": [],
+    "Stored Procedures": [],
+    "DB2": [
+     "ibm db2"
+    ],
+    "Teradata": []
+   }
+  },
+  "cloud": {
+   "label": "Cloud Platforms",
+   "type": "technical",
+   "skills": {
+    "AWS": [
+     "amazon web services"
+    ],
+    "Microsoft Azure": [
+     "azure"
+    ],
+    "Google Cloud Platform": [
+     "gcp",
+     "google cloud"
+    ],
+    "AWS Lambda": [
+     "lambda functions"
+    ],
+    "Amazon EC2": [
+     "ec2"
+    ],
+    "Amazon S3": [
+     "s3"
+    ],
+    "Amazon SageMaker": [
+     "sagemaker"
+    ],
+    "Azure ML": [
+     "azure machine learning"
+    ],
+    "Vertex AI": [],
+    "Heroku": [],
+    "Vercel": [],
+    "Netlify": [],
+    "Render": [],
+    "Railway": [],
+    "DigitalOcean": [],
+    "Cloudflare": [],
+    "Serverless": [
+     "serverless architecture"
+    ],
+    "IBM Cloud": [],
+    "Cloud Computing": [
+     "cloud services",
+     "cloud infrastructure"
+    ],
+    "OpenStack": []
+   }
+  },
+  "devops_tools": {
+   "label": "DevOps & Infrastructure",
+   "type": "technical",
+   "skills": {
+    "Docker": [
+     "containerization",
+     "docker containers"
+    ],
+    "Docker Compose": [
+     "docker-compose"
+    ],
+    "Kubernetes": [
+     "k8s"
+    ],
+    "Terraform": [],
+    "Ansible": [],
+    "Jenkins": [],
+    "GitHub Actions": [
+     "github workflows"
+    ],
+    "GitLab CI": [
+     "gitlab ci/cd"
+    ],
+    "CI/CD": [
+     "continuous integration",
+     "continuous deployment",
+     "ci cd",
+     "cicd"
+    ],
+    "Nginx": [],
+    "Apache HTTP Server": [
+     "apache server",
+     "httpd"
+    ],
+    "Linux": [
+     "ubuntu",
+     "unix",
+     "centos",
+     "red hat",
+     "rhel"
+    ],
+    "Prometheus": [],
+    "Grafana": [],
+    "Helm": [],
+    "Microservices": [
+     "microservice architecture",
+     "micro-services"
+    ],
+    "Infrastructure as Code": [
+     "iac"
+    ],
+    "Puppet": [],
+    "Chef": [],
+    "Vagrant": [],
+    "Monitoring": [
+     "observability",
+     "logging and monitoring"
+    ],
+    "Load Balancing": [
+     "load balancer"
+    ],
+    "Shell": [
+     "command line",
+     "cli tools"
+    ],
+    "SRE": [
+     "site reliability engineering"
+    ],
+    "Maven": [],
+    "Gradle": [],
+    "DevOps": [
+     "devops engineering",
+     "devops practices"
+    ]
+   }
+  },
+  "tools": {
+   "label": "Tools",
+   "type": "technical",
+   "skills": {
+    "Git": [
+     "version control",
+     "git version control"
+    ],
+    "GitHub": [],
+    "GitLab": [],
+    "Bitbucket": [],
+    "Jira": [],
+    "Confluence": [],
+    "Postman": [],
+    "VS Code": [
+     "visual studio code",
+     "vscode"
+    ],
+    "Visual Studio": [],
+    "IntelliJ IDEA": [
+     "intellij"
+    ],
+    "Eclipse": [],
+    "Android Studio": [],
+    "Xcode": [],
+    "Jupyter": [
+     "jupyter notebook",
+     "jupyter notebooks",
+     "jupyterlab"
+    ],
+    "Figma": [],
+    "Canva": [],
+    "Adobe Photoshop": [
+     "photoshop"
+    ],
+    "Adobe Illustrator": [
+     "illustrator"
+    ],
+    "Adobe XD": [],
+    "Swagger": [
+     "openapi"
+    ],
+    "Arduino": [],
+    "Raspberry Pi": [],
+    "Unity": [],
+    "Unreal Engine": [],
+    "Blender": [],
+    "AutoCAD": [],
+    "SolidWorks": [],
+    "ANSYS": [],
+    "Microsoft Office": [
+     "ms office",
+     "office 365",
+     "microsoft 365"
+    ],
+    "Microsoft Word": [
+     "ms word"
+    ],
+    "PowerPoint": [
+     "ms powerpoint"
+    ],
+    "Slack": [],
+    "Trello": [],
+    "Notion": [],
+    "SAP": [
+     "sap erp",
+     "sap hana",
+     "sap s/4hana"
+    ],
+    "Salesforce": [
+     "sfdc"
+    ],
+    "Tally": [
+     "tally erp"
+    ],
+    "QuickBooks": [],
+    "ServiceNow": [],
+    "Selenium": [],
+    "Wireshark": [],
+    "Burp Suite": [
+     "burpsuite"
+    ],
+    "Nmap": [],
+    "Metasploit": [],
+    "Splunk": [],
+    "Kali Linux": []
+   }
+  },
+  "mobile": {
+   "label": "Mobile Development",
+   "type": "technical",
+   "skills": {
+    "Android Development": [
+     "android",
+     "android sdk",
+     "android apps"
+    ],
+    "iOS Development": [
+     "ios",
+     "ios apps"
+    ],
+    "Jetpack Compose": [],
+    "SwiftUI": [],
+    "Mobile Development": [
+     "mobile apps",
+     "mobile application development"
+    ],
+    "Xamarin": [],
+    "Ionic": []
+   }
+  },
+  "security": {
+   "label": "Cybersecurity",
+   "type": "technical",
+   "skills": {
+    "Cybersecurity": [
+     "cyber security",
+     "information security",
+     "infosec"
+    ],
+    "Network Security": [],
+    "Penetration Testing": [
+     "pen testing",
+     "pentesting",
+     "ethical hacking"
+    ],
+    "OWASP": [
+     "owasp top 10"
+    ],
+    "Vulnerability Assessment": [
+     "vulnerability scanning",
+     "vapt"
+    ],
+    "Cryptography": [
+     "encryption",
+     "aes",
+     "aes-256",
+     "rsa",
+     "ecdh",
+     "end-to-end encryption"
+    ],
+    "SIEM": [],
+    "Incident Response": [],
+    "Threat Modeling": [],
+    "Firewalls": [
+     "firewall"
+    ],
+    "IDS/IPS": [
+     "intrusion detection"
+    ],
+    "IAM": [
+     "identity and access management"
+    ],
+    "OAuth": [
+     "oauth2",
+     "oauth 2.0"
+    ],
+    "JWT": [
+     "json web token",
+     "json web tokens"
+    ],
+    "SSL/TLS": [
+     "tls",
+     "ssl",
+     "https"
+    ],
+    "Zero Trust": [],
+    "SOC": [
+     "security operations center"
+    ],
+    "Application Security": [
+     "appsec",
+     "web application security",
+     "client-side security",
+     "frontend security"
+    ],
+    "Malware Analysis": [],
+    "Digital Forensics": [
+     "forensics"
+    ],
+    "Security Testing": [
+     "security audits",
+     "client-side security testing"
+    ],
+    "Compliance": [
+     "gdpr",
+     "hipaa",
+     "pci dss",
+     "soc 2",
+     "iso 27001"
+    ],
+    "VPN": [],
+    "Anti-tampering": [
+     "anti tampering"
+    ]
+   }
+  },
+  "networking": {
+   "label": "Networking & Systems",
+   "type": "technical",
+   "skills": {
+    "Computer Networks": [
+     "networking",
+     "computer networking"
+    ],
+    "TCP/IP": [
+     "tcp",
+     "udp",
+     "tcp/udp"
+    ],
+    "DNS": [],
+    "HTTP": [],
+    "REST APIs": [
+     "rest",
+     "restful",
+     "rest api",
+     "restful apis",
+     "restful api",
+     "rest services"
+    ],
+    "Operating Systems": [
+     "os concepts"
+    ],
+    "Embedded Systems": [
+     "embedded",
+     "embedded c",
+     "microcontrollers"
+    ],
+    "IoT": [
+     "internet of things",
+     "iot devices"
+    ],
+    "Distributed Systems": [],
+    "System Design": [
+     "systems design",
+     "scalable systems"
+    ],
+    "Peer-to-Peer Networking": [
+     "p2p",
+     "peer to peer"
+    ],
+    "Routing and Switching": [
+     "ccna",
+     "routing",
+     "switching"
+    ],
+    "Event-Driven Architecture": [
+     "event-driven",
+     "event driven",
+     "event-driven concepts"
+    ],
+    "Client-Server Architecture": [
+     "client-server",
+     "client server"
+    ],
+    "Concurrency": [
+     "multithreading",
+     "multi-threading"
+    ]
+   }
+  },
+  "cs_fundamentals": {
+   "label": "CS Fundamentals",
+   "type": "technical",
+   "skills": {
+    "Data Structures": [
+     "data structures and algorithms",
+     "dsa",
+     "data structures & algorithms"
+    ],
+    "Algorithms": [
+     "algorithm design"
+    ],
+    "Object-Oriented Programming": [
+     "oop",
+     "oops",
+     "object oriented programming"
+    ],
+    "Design Patterns": [],
+    "Unit Testing": [
+     "unit tests",
+     "pytest",
+     "junit",
+     "jest"
+    ],
+    "Test Automation": [
+     "automation testing",
+     "automated testing"
+    ],
+    "Software Testing": [
+     "qa testing",
+     "manual testing",
+     "quality assurance"
+    ],
+    "Agile": [
+     "scrum",
+     "agile methodology",
+     "kanban",
+     "sprint planning"
+    ],
+    "SDLC": [
+     "software development life cycle"
+    ],
+    "Debugging": [],
+    "Code Review": [
+     "code reviews"
+    ],
+    "API Development": [
+     "api design",
+     "backend apis"
+    ],
+    "Full-Stack Development": [
+     "full stack",
+     "full-stack",
+     "fullstack"
+    ],
+    "Frontend Development": [
+     "front-end",
+     "front end",
+     "frontend",
+     "frontends",
+     "front-end development",
+     "frontend development",
+     "frontend engineering"
+    ],
+    "Backend Development": [
+     "back-end",
+     "back end",
+     "backend",
+     "backends",
+     "back-end development",
+     "backend development",
+     "backend engineering",
+     "server-side development"
+    ],
+    "UI/UX Design": [
+     "ui/ux",
+     "ux design",
+     "ui design",
+     "user experience",
+     "user interface design"
+    ],
+    "Responsive Design": [],
+    "SEO": [
+     "search engine optimization"
+    ],
+    "Performance Optimization": [
+     "performance tuning"
+    ],
+    "Web Development": [
+     "web applications",
+     "web apps"
+    ],
+    "Blockchain": [
+     "web3",
+     "smart contracts",
+     "ethereum",
+     "stable coin",
+     "crypto"
+    ],
+    "Version Control Systems": [],
+    "Linear Algebra": [],
+    "Probability": [],
+    "Discrete Mathematics": []
+   }
+  },
+  "business": {
+   "label": "Business & Domain",
+   "type": "technical",
+   "skills": {
+    "Project Management": [
+     "pmp",
+     "project planning"
+    ],
+    "Product Management": [
+     "product roadmap"
+    ],
+    "Business Analysis": [
+     "requirements gathering",
+     "brd",
+     "business requirements"
+    ],
+    "Stakeholder Management": [],
+    "Financial Analysis": [
+     "financial modeling",
+     "financial modelling"
+    ],
+    "Accounting": [
+     "bookkeeping",
+     "gaap",
+     "ifrs"
+    ],
+    "Budgeting": [],
+    "Risk Management": [],
+    "Supply Chain Management": [
+     "supply chain",
+     "logistics"
+    ],
+    "Digital Marketing": [
+     "social media marketing",
+     "sem",
+     "google ads"
+    ],
+    "Content Writing": [
+     "copywriting"
+    ],
+    "Sales": [
+     "business development",
+     "lead generation"
+    ],
+    "Customer Service": [
+     "customer support",
+     "client relations"
+    ],
+    "Recruitment": [
+     "talent acquisition",
+     "recruiting"
+    ],
+    "Payroll": [],
+    "Process Improvement": [
+     "six sigma",
+     "lean",
+     "kaizen"
+    ],
+    "CRM": [],
+    "ERP": [],
+    "Market Research": [],
+    "Negotiation": [],
+    "Auditing": [
+     "audit"
+    ],
+    "Taxation": [
+     "gst",
+     "income tax"
+    ]
+   }
+  },
+  "soft_skills": {
+   "label": "Soft Skills",
+   "type": "soft",
+   "skills": {
+    "Communication": [
+     "communication skills",
+     "verbal communication",
+     "written communication",
+     "technical communication"
+    ],
+    "Leadership": [
+     "team leadership",
+     "led a team",
+     "lead technical initiatives"
+    ],
+    "Teamwork": [
+     "collaboration",
+     "team player",
+     "cross-functional collaboration",
+     "collaborated"
+    ],
+    "Problem Solving": [
+     "problem-solving",
+     "analytical thinking",
+     "troubleshooting"
+    ],
+    "Critical Thinking": [],
+    "Time Management": [],
+    "Adaptability": [
+     "flexibility"
+    ],
+    "Creativity": [],
+    "Mentoring": [
+     "mentorship",
+     "coaching"
+    ],
+    "Public Speaking": [
+     "presentation skills",
+     "presentations"
+    ],
+    "Attention to Detail": [
+     "detail-oriented",
+     "detail oriented"
+    ],
+    "Event Management": [
+     "event planning",
+     "organized workshops",
+     "organize workshops"
+    ],
+    "Ownership": [
+     "accountability"
+    ],
+    "Decision Making": [],
+    "Conflict Resolution": [],
+    "Emotional Intelligence": [],
+    "Work Ethic": [],
+    "Self-Motivation": [
+     "self-starter",
+     "self motivated"
+    ]
+   }
+  },
+  "certifications": {
+   "label": "Certifications",
+   "type": "certification",
+   "skills": {
+    "AWS Certified Cloud Practitioner": [],
+    "AWS Certified Solutions Architect": [
+     "aws solutions architect"
+    ],
+    "AWS Certified Machine Learning": [
+     "aws ml specialty"
+    ],
+    "AWS Certified Developer": [],
+    "Microsoft Azure Fundamentals (AZ-900)": [
+     "az-900"
+    ],
+    "Azure AI Fundamentals (AI-900)": [
+     "ai-900"
+    ],
+    "Azure Data Scientist (DP-100)": [
+     "dp-100"
+    ],
+    "Google Cloud Professional ML Engineer": [
+     "professional machine learning engineer"
+    ],
+    "Google Associate Cloud Engineer": [],
+    "Google Data Analytics Certificate": [],
+    "TensorFlow Developer Certificate": [],
+    "Certified Kubernetes Administrator (CKA)": [
+     "cka"
+    ],
+    "CompTIA Security+": [
+     "security+"
+    ],
+    "CompTIA Network+": [
+     "network+"
+    ],
+    "Certified Ethical Hacker (CEH)": [
+     "ceh"
+    ],
+    "CISSP": [],
+    "OSCP": [],
+    "PMP Certification": [],
+    "Certified Scrum Master": [
+     "csm",
+     "scrum master certification"
+    ],
+    "Oracle Certified Java Programmer": [
+     "ocjp",
+     "oracle certified professional java"
+    ],
+    "Cisco CCNA": [],
+    "Databricks Certified": [],
+    "Snowflake SnowPro": [
+     "snowpro"
+    ],
+    "Tableau Certified": [],
+    "Microsoft Power BI Data Analyst (PL-300)": [
+     "pl-300"
+    ],
+    "DeepLearning.AI Specialization": [
+     "deep learning specialization"
+    ]
+   }
+  }
+ },
+ "ambiguous": {
+  "Go": {
+   "case_sensitive": true,
+   "context": [
+    "golang",
+    "programming",
+    "language",
+    "languages",
+    "developer",
+    "backend",
+    "microservice",
+    "microservices",
+    "gin",
+    "goroutine",
+    "skills"
+   ]
+  },
+  "R": {
+   "case_sensitive": true,
+   "context": [
+    "programming",
+    "language",
+    "languages",
+    "statistics",
+    "statistical",
+    "rstudio",
+    "ggplot",
+    "tidyverse",
+    "python",
+    "sql",
+    "skills"
+   ]
+  },
+  "C": {
+   "case_sensitive": true,
+   "context": [
+    "programming",
+    "language",
+    "languages",
+    "c++",
+    "embedded",
+    "python",
+    "java",
+    "skills",
+    "pointers"
+   ]
+  },
+  "Swift": {
+   "case_sensitive": true,
+   "context": [
+    "ios",
+    "xcode",
+    "swiftui",
+    "programming",
+    "language",
+    "apple",
+    "mobile",
+    "skills"
+   ]
+  },
+  "Dart": {
+   "case_sensitive": true,
+   "context": [
+    "flutter",
+    "programming",
+    "language",
+    "mobile",
+    "skills"
+   ]
+  },
+  "Rust": {
+   "case_sensitive": true,
+   "context": [
+    "programming",
+    "language",
+    "systems",
+    "cargo",
+    "skills",
+    "memory safety"
+   ]
+  },
+  "Julia": {
+   "case_sensitive": true,
+   "context": [
+    "programming",
+    "language",
+    "scientific",
+    "skills"
+   ]
+  },
+  "Ruby": {
+   "case_sensitive": true,
+   "context": [
+    "rails",
+    "programming",
+    "language",
+    "skills",
+    "gem"
+   ]
+  },
+  "Spring": {
+   "case_sensitive": true,
+   "context": [
+    "java",
+    "boot",
+    "framework",
+    "hibernate",
+    "mvc",
+    "microservices",
+    "skills"
+   ]
+  },
+  "Render": {
+   "case_sensitive": true,
+   "context": [
+    "vercel",
+    "deploy",
+    "deployment",
+    "heroku",
+    "railway",
+    "hosting",
+    "cloud",
+    "netlify"
+   ]
+  },
+  "Railway": {
+   "case_sensitive": true,
+   "context": [
+    "vercel",
+    "deploy",
+    "deployment",
+    "heroku",
+    "render",
+    "hosting",
+    "cloud"
+   ]
+  },
+  "Shell": {
+   "case_sensitive": false,
+   "context": [
+    "bash",
+    "linux",
+    "scripting",
+    "unix",
+    "terminal"
+   ]
+  },
+  "Transformers": {
+   "case_sensitive": false,
+   "context": [
+    "model",
+    "models",
+    "nlp",
+    "attention",
+    "language",
+    "hugging",
+    "bert",
+    "gpt",
+    "deep learning"
+   ]
+  },
+  "Classification": {
+   "case_sensitive": false,
+   "context": [
+    "model",
+    "models",
+    "machine learning",
+    "ml",
+    "classifier",
+    "accuracy",
+    "image",
+    "text"
+   ]
+  },
+  "Regression": {
+   "case_sensitive": false,
+   "context": [
+    "model",
+    "models",
+    "machine learning",
+    "ml",
+    "linear",
+    "logistic",
+    "statistical",
+    "testing"
+   ]
+  },
+  "Clustering": {
+   "case_sensitive": false,
+   "context": [
+    "k-means",
+    "kmeans",
+    "machine learning",
+    "ml",
+    "unsupervised",
+    "data",
+    "dbscan"
+   ]
+  },
+  "Leadership": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "Sales": {
+   "case_sensitive": false,
+   "context": [
+    "revenue",
+    "targets",
+    "clients",
+    "customers",
+    "quota",
+    "pipeline",
+    "account",
+    "b2b",
+    "b2c",
+    "retail"
+   ]
+  },
+  "Backend Development": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "Frontend Development": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "Unity": {
+   "case_sensitive": true,
+   "context": [
+    "game",
+    "3d",
+    "c#",
+    "engine",
+    "ar",
+    "vr",
+    "unreal"
+   ]
+  }
+ },
+ "ambiguous_aliases": {
+  "ml": {
+   "case_sensitive": true
+  },
+  "cv": {
+   "case_sensitive": false,
+   "context": [
+    "image",
+    "vision",
+    "opencv",
+    "camera",
+    "detection",
+    "deep learning",
+    "pixel",
+    "video"
+   ]
+  },
+  "node": {
+   "case_sensitive": false,
+   "context": [
+    "javascript",
+    "js",
+    "express",
+    "npm",
+    "react",
+    "backend",
+    "api",
+    "mongodb"
+   ]
+  },
+  "spark": {
+   "case_sensitive": false,
+   "context": [
+    "big data",
+    "hadoop",
+    "pyspark",
+    "data",
+    "scala",
+    "databricks",
+    "etl",
+    "streaming",
+    "sql"
+   ]
+  },
+  "rest": {
+   "case_sensitive": false,
+   "context": [
+    "api",
+    "apis",
+    "endpoints",
+    "http",
+    "service",
+    "services",
+    "backend",
+    "json"
+   ]
+  },
+  "oracle": {
+   "case_sensitive": false,
+   "context": [
+    "database",
+    "sql",
+    "pl/sql",
+    "db",
+    "dba",
+    "11g",
+    "12c",
+    "19c"
+   ]
+  },
+  "express": {
+   "case_sensitive": false,
+   "context": [
+    "node",
+    "node.js",
+    "nodejs",
+    "javascript",
+    "api",
+    "backend",
+    "mongodb",
+    "react",
+    "js"
+   ]
+  },
+  "lean": {
+   "case_sensitive": false,
+   "context": [
+    "six sigma",
+    "process",
+    "manufacturing",
+    "kaizen",
+    "continuous improvement"
+   ]
+  },
+  "bi": {
+   "case_sensitive": true
+  },
+  "ios": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "android": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "audit": {
+   "case_sensitive": false,
+   "context": [
+    "financial",
+    "internal",
+    "compliance",
+    "accounts",
+    "statutory",
+    "tax"
+   ]
+  },
+  "rails": {
+   "case_sensitive": false,
+   "context": [
+    "ruby",
+    "web",
+    "framework",
+    "activerecord"
+   ]
+  },
+  "networking": {
+   "case_sensitive": false,
+   "context": [
+    "tcp",
+    "ip",
+    "protocol",
+    "network",
+    "routing",
+    "switching",
+    "lan",
+    "wan",
+    "socket",
+    "dns",
+    "firewall"
+   ]
+  },
+  "crypto": {
+   "case_sensitive": false,
+   "context": [
+    "blockchain",
+    "web3",
+    "token",
+    "wallet",
+    "stable",
+    "ethereum",
+    "bitcoin",
+    "defi"
+   ]
+  },
+  "forecasting": {
+   "case_sensitive": false,
+   "context": [
+    "time series",
+    "model",
+    "arima",
+    "prophet",
+    "demand",
+    "sales",
+    "statistical"
+   ]
+  },
+  "routing": {
+   "case_sensitive": false,
+   "context": [
+    "network",
+    "cisco",
+    "ospf",
+    "bgp",
+    "switching",
+    "ccna"
+   ]
+  },
+  "switching": {
+   "case_sensitive": false,
+   "context": [
+    "network",
+    "cisco",
+    "routing",
+    "vlan",
+    "ccna"
+   ]
+  },
+  "frontend": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "backend": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "oop": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "embedded": {
+   "case_sensitive": false,
+   "context": [
+    "systems",
+    "c",
+    "microcontroller",
+    "firmware",
+    "iot",
+    "arduino",
+    "rtos"
+   ]
+  },
+  "bert": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "gpt": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "tls": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "ssl": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "https": {
+   "case_sensitive": false,
+   "context": [
+    "tls",
+    "ssl",
+    "certificate",
+    "security",
+    "encryption"
+   ]
+  },
+  "dl": {
+   "case_sensitive": true,
+   "context": [
+    "machine learning",
+    "neural",
+    "deep",
+    "ml",
+    "ai",
+    "pytorch",
+    "tensorflow"
+   ]
+  },
+  "ann": {
+   "case_sensitive": true,
+   "context": [
+    "neural",
+    "machine learning",
+    "ml",
+    "deep"
+   ]
+  },
+  "ts": {
+   "case_sensitive": true,
+   "context": [
+    "javascript",
+    "react",
+    "angular",
+    "node",
+    "frontend"
+   ]
+  },
+  "js": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "s3": {
+   "case_sensitive": false,
+   "context": [
+    "aws",
+    "amazon",
+    "bucket",
+    "storage",
+    "cloud"
+   ]
+  },
+  "ec2": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "lambda functions": {
+   "case_sensitive": false,
+   "context": [
+    "aws",
+    "serverless",
+    "amazon"
+   ]
+  },
+  "sem": {
+   "case_sensitive": true,
+   "context": [
+    "marketing",
+    "seo",
+    "ads",
+    "campaign"
+   ]
+  },
+  "csm": {
+   "case_sensitive": true,
+   "context": [
+    "scrum",
+    "agile",
+    "certified"
+   ]
+  },
+  "cka": {
+   "case_sensitive": true,
+   "context": []
+  },
+  "aes": {
+   "case_sensitive": true,
+   "context": []
+  },
+  "rsa": {
+   "case_sensitive": true,
+   "context": [
+    "encryption",
+    "crypto",
+    "key",
+    "security",
+    "cryptography"
+   ]
+  },
+  "elk": {
+   "case_sensitive": true,
+   "context": []
+  },
+  "iac": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "lstm": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "gru": {
+   "case_sensitive": true,
+   "context": [
+    "neural",
+    "lstm",
+    "rnn",
+    "deep"
+   ]
+  },
+  "rnn": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "cnn": {
+   "case_sensitive": true,
+   "context": []
+  },
+  "torch": {
+   "case_sensitive": false,
+   "context": [
+    "pytorch",
+    "deep learning",
+    "model",
+    "neural",
+    "python",
+    "tensor"
+   ]
+  },
+  "mongo": {
+   "case_sensitive": false,
+   "context": [
+    "database",
+    "db",
+    "nosql",
+    "mongoose",
+    "express",
+    "node"
+   ]
+  },
+  "chroma": {
+   "case_sensitive": false,
+   "context": [
+    "vector",
+    "embedding",
+    "embeddings",
+    "rag",
+    "llm",
+    "database"
+   ]
+  },
+  "lora": {
+   "case_sensitive": false,
+   "context": [
+    "fine-tuning",
+    "fine tuning",
+    "llm",
+    "model",
+    "peft",
+    "qlora"
+   ]
+  },
+  "asr": {
+   "case_sensitive": true,
+   "context": []
+  },
+  "lead generation": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "gst": {
+   "case_sensitive": true,
+   "context": []
+  },
+  "brd": {
+   "case_sensitive": true,
+   "context": []
+  },
+  "dsa": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "oracle 11g": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "oracle 12c": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "dbt": {
+   "case_sensitive": true,
+   "context": []
+  },
+  "kanban": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "lean six sigma": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "ubuntu": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "unix": {
+   "case_sensitive": false,
+   "context": []
+  },
+  "routing and switching": {
+   "case_sensitive": false,
+   "context": []
+  }
+ },
+ "soft_skill_cues": [
+  "communication",
+  "teamwork",
+  "leadership",
+  "collaboration",
+  "problem solving"
+ ],
+ "degree_levels": {
+  "phd": [
+   "ph.d",
+   "phd",
+   "doctorate",
+   "doctoral"
+  ],
+  "masters": [
+   "master",
+   "masters",
+   "m.tech",
+   "mtech",
+   "m.s.",
+   "msc",
+   "m.sc",
+   "mba",
+   "m.e.",
+   "mca",
+   "ms in",
+   "ms degree",
+   "m.s",
+   "m-tech",
+   "m tech",
+   "m. tech",
+   "master of"
+  ],
+  "bachelors": [
+   "bachelor",
+   "bachelors",
+   "b.tech",
+   "btech",
+   "b.e.",
+   "b.s.",
+   "bsc",
+   "b.sc",
+   "bca",
+   "b.com",
+   "bba",
+   "undergraduate",
+   "bs in",
+   "ba in",
+   "bs degree",
+   "b.a",
+   "be in",
+   "bachelor's",
+   "b-tech",
+   "b tech",
+   "b. tech",
+   "b.e",
+   "be (",
+   "bachelor of"
+  ],
+  "associate": [
+   "associate degree",
+   "diploma"
+  ],
+  "high_school": [
+   "high school",
+   "class xii",
+   "12th",
+   "senior secondary",
+   "cbse",
+   "ged"
+  ]
+ },
+ "fields_of_study": {
+  "computer_science": [
+   "computer science",
+   "computer engineering",
+   "information technology",
+   "software engineering",
+   "computing",
+   "cse",
+   "it",
+   "computer applications"
+  ],
+  "data_ai": [
+   "data science",
+   "artificial intelligence",
+   "machine learning",
+   "statistics",
+   "mathematics",
+   "applied math",
+   "mathematics and computing",
+   "math"
+  ],
+  "engineering": [
+   "electrical",
+   "electronics",
+   "mechanical",
+   "civil",
+   "chemical",
+   "ece",
+   "eee",
+   "engineering"
+  ],
+  "business": [
+   "business",
+   "management",
+   "commerce",
+   "finance",
+   "economics",
+   "accounting",
+   "marketing",
+   "mba"
+  ],
+  "science": [
+   "physics",
+   "chemistry",
+   "biology",
+   "science"
+  ]
+ }
+}

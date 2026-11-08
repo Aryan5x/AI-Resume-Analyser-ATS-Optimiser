@@ -1,0 +1,173 @@
+{
+  "project": "AI Resume Analyzer & ATS Optimizer",
+  "pipeline_version": "1.0.0",
+  "environment": {
+    "python": "3.11.9",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.0",
+    "gensim": "4.4.0",
+    "sentence-transformers": "5.7.0",
+    "spacy": "3.8.18",
+    "xgboost": "3.2.0",
+    "joblib": "1.5.3",
+    "nltk": "3.10.4"
+  },
+  "seed": 42,
+  "updated_at": "2026-11-08T09:27:53+00:00",
+  "artifacts": {
+    "skill_extractor": {
+      "file": "skill_extractor.pkl",
+      "kind": "config",
+      "version": "1.2.0",
+      "created_at": "2026-11-07T19:20:07+00:00",
+      "sha256": "cda46ca7e05d88ee88ec875bb5cc6b7429ad1941c7107a553b0dc0084aa05931",
+      "size_bytes": 21629,
+      "description": "Skill taxonomy + matching rules (spaCy PhraseMatcher is rebuilt from it at load time)",
+      "metrics": {
+        "precision": 0.9175257731958762,
+        "recall": 0.89,
+        "f1": 0.9035532994923858
+      },
+      "evaluated_on": "ml/datasets/annotations/skill_gold.json"
+    },
+    "resume_classifier": {
+      "file": "resume_classifier.pkl",
+      "kind": "trained",
+      "version": "1.0.0",
+      "created_at": "2026-11-08T09:27:53+00:00",
+      "sha256": "09ba9edcc46b54d88b427e791f1fce7c7a0a81dc80f04d23ab619c06e8f0e5da",
+      "size_bytes": 16285308,
+      "algorithm": "XGBoost",
+      "params": {
+        "max_depth": 6
+      },
+      "trained_on": "Resume Atlas (MIT)",
+      "labels": 43,
+      "metrics": {
+        "accuracy": 0.8667413213885778,
+        "precision_macro": 0.8694953027706693,
+        "recall_macro": 0.8628477914346987,
+        "f1_macro": 0.8643286707269471,
+        "f1_weighted": 0.8647871701044649
+      },
+      "selection": "validation macro-F1"
+    },
+    "tfidf_vectorizer": {
+      "file": "tfidf_vectorizer.pkl",
+      "kind": "trained",
+      "version": "1.0.0",
+      "created_at": "2026-11-07T18:47:09+00:00",
+      "sha256": "c67f758da3f8b0b37b66b9b4613ec071f2cbb266898a6deb107dd86b188bbe00",
+      "size_bytes": 3538037,
+      "trained_on": "Resume Atlas + fit-dataset train split",
+      "vocabulary": 80000
+    },
+    "word2vec": {
+      "file": "word2vec.kv",
+      "kind": "trained",
+      "version": "1.0.0",
+      "created_at": "2026-11-07T18:47:09+00:00",
+      "sha256": "59d5f04edb746f73ed5cb6c9e98c68614d0352b014562404b89e01c51e052b2b",
+      "size_bytes": 23970560,
+      "trained_on": "Resume Atlas + fit-dataset train split",
+      "vocabulary": 37980,
+      "format": "gensim KeyedVectors"
+    },
+    "similarity_model": {
+      "file": "similarity_model.pkl",
+      "kind": "config",
+      "version": "1.0.0",
+      "created_at": "2026-11-07T18:47:09+00:00",
+      "sha256": "06af2ca1e4496f0f515c4d0df9aad3e0d02ad50a08791ce15485c1590c6cecbb",
+      "size_bytes": 601,
+      "method": "hybrid",
+      "selected": "Hybrid (a=0.60 TF-IDF + bge-small-en-v1.5)",
+      "metrics": {
+        "spearman": 0.2215971244712705,
+        "per_jd_spearman": 0.27522614838552745,
+        "auc_good_vs_no": 0.6499811467850172,
+        "auc_fit_vs_no": 0.6222998548538579,
+        "p_at_5": 0.5357142857142858,
+        "threshold": 0.07345067625722945,
+        "precision": 0.5346413243408952,
+        "recall": 0.9667405764966741,
+        "f1": 0.688511646269246
+      }
+    },
+    "sbert": {
+      "file": "sbert",
+      "kind": "pretrained",
+      "version": "1.0.0",
+      "created_at": "2026-11-07T18:47:09+00:00",
+      "model": "BAAI/bge-small-en-v1.5",
+      "format": "sentence-transformers directory",
+      "note": "Pretrained weights, not trained on project data"
+    },
+    "fit_classifier": {
+      "file": "fit_classifier.pkl",
+      "kind": "trained",
+      "version": "1.0.0",
+      "created_at": "2026-11-07T19:32:50+00:00",
+      "sha256": "30febb23b397e6cf8c9f7a14b7c63ed8ac5e4a2d04f9e1f2987eb4e541a02d55",
+      "size_bytes": 3921,
+      "algorithm": "Logistic Regression",
+      "trained_on": "resume-job-description-fit (train split)",
+      "metrics": {
+        "accuracy": 0.46389994314951677,
+        "precision_macro": 0.43700569138109846,
+        "recall_macro": 0.43867890835707896,
+        "f1_macro": 0.4354921751926626,
+        "spearman_expected": 0.2769607530690643
+      },
+      "baselines": {
+        "majority_class_val_f1": 0.22964440013293452,
+        "majority_class_test_f1": 0.21839959225280325
+      },
+      "note": "Predicts the dataset's fit label from resume/JD features. It is not a hiring probability."
+    },
+    "ats_scoring_config": {
+      "file": "ats_scoring_config.pkl",
+      "kind": "config",
+      "version": "1.1.0",
+      "created_at": "2026-11-07T19:33:20+00:00",
+      "sha256": "f75f7ed6b9d0ea1ab4cf40b7ba0f45b64abd882179d934e662f254b0a95608f9",
+      "size_bytes": 1088,
+      "weights": {
+        "required_skills": 0.2317,
+        "preferred_skills": 0.0821,
+        "semantic_similarity": 0.4108,
+        "experience": 0.1034,
+        "keywords": 0.0848,
+        "education": 0.0172,
+        "structure": 0.07
+      },
+      "selected": "tuned",
+      "validation_test_spearman": 0.20529496891307836
+    },
+    "job_market_profiles": {
+      "file": "job_market_profiles.pkl",
+      "kind": "data",
+      "version": "1.0.0",
+      "created_at": "2026-11-07T19:35:07+00:00",
+      "sha256": "b50de056a9cb68222570f3b0bdef80cd2e51333e10a190666e02546f079f3566",
+      "size_bytes": 416682,
+      "sources": {
+        "postings": {
+          "name": "data_jobs (Luke Barousse)",
+          "license": "Apache-2.0",
+          "year": 2023,
+          "url": "https://huggingface.co/datasets/lukebarousse/data_jobs",
+          "n_postings": 668704,
+          "note": "Real job postings for data/software roles; skills were extracted by the dataset author."
+        },
+        "resumes": {
+          "name": "Resume Atlas",
+          "license": "MIT",
+          "url": "https://huggingface.co/datasets/ahmedheakl/resume-atlas",
+          "note": "Skills common in resumes of people in each category (not employer requirements)."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("resumeiq.theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResumeIQ · Resume analyzer and ATS score for a specific job</title>
+  <meta name="description" content="Compare your resume with one job description: an explainable ATS estimate, the skills you're missing, and rewrites that never invent achievements.">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js" defer></script>
+  <script type="module" src="/assets/js/pages/landing.js"></script>
+</head>
+<body class="paper" data-barba="wrapper">
+<div data-barba="container" data-barba-namespace="landing" data-module="/assets/js/pages/landing.js">
+  <nav class="public-nav">
+    <a class="brand" href="/"><span class="brand-mark"></span>ResumeIQ</a>
+    <div class="links">
+      <a class="navlink hide-sm" href="#features">Features</a>
+      <a class="navlink hide-sm" href="#how">How it works</a>
+      <a class="navlink hide-sm" href="/pricing.html">Pricing</a>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" style="margin:0 4px"></button>
+      <a class="navlink" href="/auth.html" id="navSignIn">Sign in</a>
+      <a class="btn" href="/auth.html?mode=signup" id="navCta">Get started</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow">For students and job seekers</span>
+      <h1>See your resume the way the job ad reads it</h1>
+      <p class="lead">Upload your resume and paste one job description. ResumeIQ marks the skills you match, the ones you're missing,
+        and rewrites weak bullets without inventing a single number.</p>
+      <div class="row" style="gap:12px">
+        <a class="btn lg" href="/auth.html?mode=signup" data-i-after="arrow">Check my resume</a>
+        <a class="btn lg secondary" href="#how">How it works</a>
+      </div>
+    </div>
+
+    <div class="sheet-wrap" aria-label="Example: a resume marked up against a Backend Engineer job">
+      <div class="sheet">
+        <p class="name">Aarav Mehta</p>
+        <p class="contact">Pune · aarav.mehta@example.com · github.com/aaravm</p>
+        <h5>Experience</h5>
+        <div class="role">Backend Intern, Fieldline Logistics <span>Jun – Dec 2025</span></div>
+        <ul>
+          <li><span class="strike">Worked on</span> <span class="ins">Built</span> <mark class="hl">REST APIs</mark> in <mark class="hl">Python</mark> and <mark class="hl">FastAPI</mark> for the shipment tracker</li>
+          <li>Moved order history from SQLite to <mark class="hl">PostgreSQL</mark>, cutting report time from 40s to 6s</li>
+          <li>Packaged three services with <mark class="hl">Docker</mark> for the staging environment</li>
+        </ul>
+        <div class="extra">
+          <h5>Projects</h5>
+          <div class="role">Campus Room Finder <span>2024</span></div>
+          <ul><li>Booking app for 1,200 students; Flask, React, <mark class="hl">Git</mark> and GitHub Actions</li></ul>
+        </div>
+        <h5>Skills</h5>
+        <p style="margin:0"><mark class="hl">Python</mark>, <mark class="hl">FastAPI</mark>, Flask, <mark class="hl">PostgreSQL</mark>, <mark class="hl">Docker</mark>, <mark class="hl">Git</mark>, React, Linux</p>
+      </div>
+      <div class="margin-note">
+        <div class="score">82</div>
+        <div class="of">estimated ATS · Backend Engineer</div>
+        <div class="lines">
+          <div>Required skills <b>8 / 10</b></div>
+          <div>Missing <b style="color:var(--danger-ink)">Kubernetes, Redis</b></div>
+        </div>
+      </div>
+      <p class="sheet-caption">Illustrative example</p>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="s"><b>785k</b><span>job postings behind the market signals</span></div>
+    <div class="s"><b>430+</b><span>skills in the taxonomy</span></div>
+    <div class="s"><b>43</b><span>resume domains classified</span></div>
+    <div class="s"><b>17</b><span>models and methods compared</span></div>
+  </div>
+
+  <section class="section" id="features">
+    <div class="section-title"><h2>Trained models, not keyword counting</h2>
+      <p class="text-2">Every score comes from models trained and evaluated in the project's Jupyter notebooks, and each part of it comes with a reason.</p></div>
+    <div class="grid g3">
+      <div class="card feature"><div class="ficon" data-i="file"></div><h3>Resume parsing</h3><p class="text-2">PDF and DOCX files become contact details, education, dated experience, projects and skills. Scanned files are flagged as needing OCR.</p></div>
+      <div class="card feature"><div class="ficon" data-i="cpu"></div><h3>Skills in context</h3><p class="text-2">A 430-skill taxonomy with context rules: "Go" the language vs "go" the verb, PostgreSQL implying SQL, merged PDF words split apart.</p></div>
+      <div class="card feature"><div class="ficon" data-i="target"></div><h3>Semantic matching</h3><p class="text-2">TF-IDF, Word2Vec and Sentence-Transformers compared on labelled resume-job pairs. The best one powers your score.</p></div>
+      <div class="card feature"><div class="ficon" data-i="chart"></div><h3>Explainable ATS score</h3><p class="text-2">A weighted score with a reason for every component, and a penalty for keyword stuffing.</p></div>
+      <div class="card feature"><div class="ficon" data-i="wand"></div><h3>Rewrites that stay true</h3><p class="text-2">Stronger bullets, checked so they never add a number, metric or technology that isn't already in your resume.</p></div>
+      <div class="card feature"><div class="ficon" data-i="briefcase"></div><h3>Application tracker</h3><p class="text-2">A drag-and-drop pipeline for each application, interview and note, with the resume version you sent.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="how" style="padding-top:0">
+    <div class="section-title"><h2>From upload to interview in four steps</h2></div>
+    <div class="grid g4 steps">
+      <div class="card step"><h3>Upload</h3><p class="text-2" style="margin:0">Add your resume as PDF or DOCX and check what we extracted.</p></div>
+      <div class="card step"><h3>Paste a job</h3><p class="text-2" style="margin:0">We pull out required and preferred skills, years and education.</p></div>
+      <div class="card step"><h3>Read the score</h3><p class="text-2" style="margin:0">See the estimate, your gaps and the fixes that matter most.</p></div>
+      <div class="card step"><h3>Improve and apply</h3><p class="text-2" style="margin:0">Rewrite bullets, save tailored versions and track applications.</p></div>
+    </div>
+    <p class="small muted mt">In our test on synthetic resume variants, tailored versions averaged 76.6 against 70.5 for the untailored baseline.</p>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="cta-band">
+      <div class="row between" style="gap:24px;align-items:flex-end">
+        <div style="max-width:640px"><span class="kicker">Pro plan</span>
+          <h2>Know what to build and learn next</h2>
+          <p>Project ideas ranked by the skills your target role needs, edits for a specific company backed by real job-posting data,
+            a gap analysis and a roadmap you can tick off.</p></div>
+        <a class="btn lg" href="/pricing.html">Compare plans</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site row between"><span>© 2026 ResumeIQ</span>
+    <span>ATS scores are estimates produced by this app's own models.</span></footer>
+</div>
+</body>
+</html>

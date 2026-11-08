@@ -1,0 +1,338 @@
+{
+  "task": "skill_extraction",
+  "created_at": "2026-11-07T19:19:53+00:00",
+  "n_items": 34,
+  "n_gold_skills": 100,
+  "n_oov_mentions": 35,
+  "taxonomy_coverage": 0.7407407407407407,
+  "comparison": [
+    {
+      "method": "Naive substring",
+      "precision": 0.430622009569378,
+      "recall": 0.9,
+      "f1": 0.5825242718446602,
+      "tp": 90,
+      "fp": 119,
+      "fn": 10,
+      "f1_real_only": 0.5625
+    },
+    {
+      "method": "Regex dictionary",
+      "precision": 0.8235294117647058,
+      "recall": 0.7,
+      "f1": 0.7567567567567567,
+      "tp": 70,
+      "fp": 15,
+      "fn": 30,
+      "f1_real_only": 0.7222222222222222
+    },
+    {
+      "method": "spaCy NER only",
+      "precision": 0.96,
+      "recall": 0.24,
+      "f1": 0.384,
+      "tp": 24,
+      "fp": 1,
+      "fn": 76,
+      "f1_real_only": 0.4077669902912621
+    },
+    {
+      "method": "Full extractor (PhraseMatcher + context)",
+      "precision": 0.9175257731958762,
+      "recall": 0.89,
+      "f1": 0.9035532994923858,
+      "tp": 89,
+      "fp": 8,
+      "fn": 11,
+      "f1_real_only": 0.8875000000000001
+    }
+  ],
+  "initial_run_before_error_analysis": {
+    "taxonomy_version": "1.0.0",
+    "precision": 0.905,
+    "recall": 0.67,
+    "f1": 0.77,
+    "baselines_f1": {
+      "Naive substring": 0.569,
+      "Regex dictionary": 0.747,
+      "spaCy NER only": 0.358
+    }
+  },
+  "errors_full_extractor": [
+    {
+      "id": "J0",
+      "source": "jd_fit_test/job_description",
+      "tp": 4,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "J1",
+      "source": "jd_fit_test/job_description",
+      "tp": 1,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "J2",
+      "source": "jd_fit_test/job_description",
+      "tp": 1,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "J3",
+      "source": "jd_fit_test/job_description",
+      "tp": 2,
+      "fp": [
+        "System Design"
+      ],
+      "fn": []
+    },
+    {
+      "id": "J4",
+      "source": "jd_fit_test/job_description",
+      "tp": 3,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "J5",
+      "source": "jd_fit_test/job_description",
+      "tp": 0,
+      "fp": [
+        "Accounting"
+      ],
+      "fn": []
+    },
+    {
+      "id": "J6",
+      "source": "jd_fit_test/job_description",
+      "tp": 4,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "J7",
+      "source": "jd_fit_test/job_description",
+      "tp": 1,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "J8",
+      "source": "jd_fit_test/job_description",
+      "tp": 1,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "J9",
+      "source": "jd_fit_test/job_description",
+      "tp": 2,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "J10",
+      "source": "jd_fit_test/job_description",
+      "tp": 4,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "J11",
+      "source": "jd_fit_test/job_description",
+      "tp": 0,
+      "fp": [],
+      "fn": [
+        "Adaptability",
+        "Teamwork"
+      ]
+    },
+    {
+      "id": "J12",
+      "source": "jd_fit_test/job_description",
+      "tp": 0,
+      "fp": [],
+      "fn": [
+        "Leadership"
+      ]
+    },
+    {
+      "id": "J13",
+      "source": "jd_fit_test/job_description",
+      "tp": 0,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "R0",
+      "source": "jd_fit_test/resume",
+      "tp": 7,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "R1",
+      "source": "jd_fit_test/resume",
+      "tp": 4,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "R2",
+      "source": "jd_fit_test/resume",
+      "tp": 4,
+      "fp": [],
+      "fn": [
+        "Maven",
+        "NoSQL",
+        "PL/SQL"
+      ]
+    },
+    {
+      "id": "R3",
+      "source": "jd_fit_test/resume",
+      "tp": 4,
+      "fp": [
+        "C"
+      ],
+      "fn": []
+    },
+    {
+      "id": "R4",
+      "source": "jd_fit_test/resume",
+      "tp": 3,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "R5",
+      "source": "jd_fit_test/resume",
+      "tp": 6,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "R6",
+      "source": "jd_fit_test/resume",
+      "tp": 1,
+      "fp": [],
+      "fn": [
+        "Computer Networks",
+        "Cybersecurity"
+      ]
+    },
+    {
+      "id": "R7",
+      "source": "jd_fit_test/resume",
+      "tp": 0,
+      "fp": [],
+      "fn": [
+        "Leadership"
+      ]
+    },
+    {
+      "id": "R8",
+      "source": "jd_fit_test/resume",
+      "tp": 0,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "R9",
+      "source": "jd_fit_test/resume",
+      "tp": 6,
+      "fp": [
+        "Computer Networks"
+      ],
+      "fn": []
+    },
+    {
+      "id": "R10",
+      "source": "jd_fit_test/resume",
+      "tp": 6,
+      "fp": [
+        "Communication"
+      ],
+      "fn": [
+        "Microsoft Word"
+      ]
+    },
+    {
+      "id": "R11",
+      "source": "jd_fit_test/resume",
+      "tp": 5,
+      "fp": [],
+      "fn": [
+        "Taxation"
+      ]
+    },
+    {
+      "id": "R12",
+      "source": "jd_fit_test/resume",
+      "tp": 1,
+      "fp": [
+        "Assembly",
+        "Monitoring"
+      ],
+      "fn": []
+    },
+    {
+      "id": "R13",
+      "source": "jd_fit_test/resume",
+      "tp": 1,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "S0",
+      "source": "synthetic",
+      "tp": 0,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "S1",
+      "source": "synthetic",
+      "tp": 5,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "S2",
+      "source": "synthetic",
+      "tp": 4,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "S3",
+      "source": "synthetic",
+      "tp": 2,
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": "S4",
+      "source": "synthetic",
+      "tp": 2,
+      "fp": [
+        "Backend Development"
+      ],
+      "fn": []
+    },
+    {
+      "id": "S5",
+      "source": "synthetic",
+      "tp": 5,
+      "fp": [],
+      "fn": []
+    }
+  ],
+  "taxonomy_version": "1.2.0",
+  "n_skills": 429,
+  "n_patterns": 888,
+  "caveat": "Small single-annotator set; it was also inspected while fixing extraction bugs, so scores are optimistic."
+}

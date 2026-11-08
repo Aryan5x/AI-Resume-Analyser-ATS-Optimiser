@@ -1,0 +1,687 @@
+{
+  "version": "1.1.0",
+  "created_at": "2026-11-07T19:33:20+00:00",
+  "weights": {
+    "required_skills": 0.2317,
+    "preferred_skills": 0.0821,
+    "semantic_similarity": 0.4108,
+    "experience": 0.1034,
+    "keywords": 0.0848,
+    "education": 0.0172,
+    "structure": 0.07
+  },
+  "default_weights": {
+    "required_skills": 0.3,
+    "preferred_skills": 0.15,
+    "semantic_similarity": 0.2,
+    "experience": 0.15,
+    "keywords": 0.1,
+    "education": 0.05,
+    "structure": 0.05
+  },
+  "selected": "tuned",
+  "stuffing_penalty": 0.12,
+  "rating_bands": {
+    "Excellent": 80,
+    "Good": 65,
+    "Fair": 50
+  },
+  "validation": {
+    "default": {
+      "val": {
+        "spearman": 0.21939711386064933,
+        "auc_good_vs_no": 0.6432727135842333,
+        "p_at_5": 0.46999999999999986,
+        "mean_score_by_label": {
+          "0": 27.51320900158675,
+          "1": 32.31120276754693,
+          "2": 34.646237680756656
+        }
+      },
+      "test": {
+        "spearman": 0.17729769417486096,
+        "auc_good_vs_no": 0.6077843396024519,
+        "p_at_5": 0.5785714285714285,
+        "mean_score_by_label": {
+          "0": 31.298957703524852,
+          "1": 37.92741662938426,
+          "2": 37.39412645264483
+        }
+      }
+    },
+    "tuned": {
+      "val": {
+        "spearman": 0.23442057230864968,
+        "auc_good_vs_no": 0.6584513522330877,
+        "p_at_5": 0.52,
+        "mean_score_by_label": {
+          "0": 30.078730264930197,
+          "1": 34.63179170514801,
+          "2": 38.877137554614286
+        }
+      },
+      "test": {
+        "spearman": 0.20529496891307836,
+        "auc_good_vs_no": 0.6305304887059051,
+        "p_at_5": 0.5571428571428572,
+        "mean_score_by_label": {
+          "0": 32.30254836082245,
+          "1": 39.136359650733944,
+          "2": 40.014075691765264
+        }
+      }
+    },
+    "component_spearman_val": {
+      "required_skills": 0.12695954091774303,
+      "preferred_skills": 0.0450930040913099,
+      "semantic_similarity": 0.226417730985945,
+      "experience": 0.26194923612328813,
+      "keywords": 0.03828882993310745,
+      "education": -0.00020189319330289233,
+      "structure": -0.04230068286180941
+    },
+    "method": "Dirichlet local search around defaults (n=4000, concentration=40) on train; adopted if val Spearman +0.01"
+  },
+  "task": "ats_weight_validation",
+  "synthetic_robustness": {
+    "mean_by_variant": {
+      "baseline": 70.52,
+      "improved": 69.44,
+      "keyword_stuffed": 62.32,
+      "no_skills": 63.52,
+      "sparse": 38.28,
+      "tailored": 76.64,
+      "unstructured": 64.58,
+      "weak_verbs": 63.76
+    },
+    "mean_by_variant_without_stuffing_penalty": {
+      "baseline": 70.52,
+      "improved": 69.44,
+      "keyword_stuffed": 70.84,
+      "no_skills": 63.52,
+      "sparse": 38.28,
+      "tailored": 76.64,
+      "unstructured": 64.58,
+      "weak_verbs": 63.76
+    },
+    "spearman_tier_vs_score": 0.5704898604640205,
+    "rows": [
+      {
+        "profile": "A",
+        "job": "backend_engineer",
+        "variant": "baseline",
+        "tier": 2,
+        "ats": 58.5,
+        "ats_without_penalty": 58.5
+      },
+      {
+        "profile": "A",
+        "job": "backend_engineer",
+        "variant": "improved",
+        "tier": 2,
+        "ats": 56.5,
+        "ats_without_penalty": 56.5
+      },
+      {
+        "profile": "A",
+        "job": "backend_engineer",
+        "variant": "tailored",
+        "tier": 3,
+        "ats": 72.2,
+        "ats_without_penalty": 72.2
+      },
+      {
+        "profile": "A",
+        "job": "backend_engineer",
+        "variant": "weak_verbs",
+        "tier": 1,
+        "ats": 54.8,
+        "ats_without_penalty": 54.8
+      },
+      {
+        "profile": "A",
+        "job": "backend_engineer",
+        "variant": "no_skills",
+        "tier": 1,
+        "ats": 50.5,
+        "ats_without_penalty": 50.5
+      },
+      {
+        "profile": "A",
+        "job": "backend_engineer",
+        "variant": "keyword_stuffed",
+        "tier": 1,
+        "ats": 50.3,
+        "ats_without_penalty": 57.199999999999996
+      },
+      {
+        "profile": "A",
+        "job": "backend_engineer",
+        "variant": "unstructured",
+        "tier": 0,
+        "ats": 50.1,
+        "ats_without_penalty": 50.1
+      },
+      {
+        "profile": "A",
+        "job": "backend_engineer",
+        "variant": "sparse",
+        "tier": 0,
+        "ats": 44.9,
+        "ats_without_penalty": 44.9
+      },
+      {
+        "profile": "A",
+        "job": "ml_engineer",
+        "variant": "baseline",
+        "tier": 2,
+        "ats": 77.1,
+        "ats_without_penalty": 77.1
+      },
+      {
+        "profile": "A",
+        "job": "ml_engineer",
+        "variant": "improved",
+        "tier": 2,
+        "ats": 74.0,
+        "ats_without_penalty": 74.0
+      },
+      {
+        "profile": "A",
+        "job": "ml_engineer",
+        "variant": "tailored",
+        "tier": 3,
+        "ats": 76.7,
+        "ats_without_penalty": 76.7
+      },
+      {
+        "profile": "A",
+        "job": "ml_engineer",
+        "variant": "weak_verbs",
+        "tier": 1,
+        "ats": 72.9,
+        "ats_without_penalty": 72.9
+      },
+      {
+        "profile": "A",
+        "job": "ml_engineer",
+        "variant": "no_skills",
+        "tier": 1,
+        "ats": 71.0,
+        "ats_without_penalty": 71.0
+      },
+      {
+        "profile": "A",
+        "job": "ml_engineer",
+        "variant": "keyword_stuffed",
+        "tier": 1,
+        "ats": 68.9,
+        "ats_without_penalty": 78.30000000000001
+      },
+      {
+        "profile": "A",
+        "job": "ml_engineer",
+        "variant": "unstructured",
+        "tier": 0,
+        "ats": 70.8,
+        "ats_without_penalty": 70.8
+      },
+      {
+        "profile": "A",
+        "job": "ml_engineer",
+        "variant": "sparse",
+        "tier": 0,
+        "ats": 26.9,
+        "ats_without_penalty": 26.9
+      },
+      {
+        "profile": "A",
+        "job": "security_engineer",
+        "variant": "baseline",
+        "tier": 2,
+        "ats": 59.5,
+        "ats_without_penalty": 59.5
+      },
+      {
+        "profile": "A",
+        "job": "security_engineer",
+        "variant": "improved",
+        "tier": 2,
+        "ats": 58.4,
+        "ats_without_penalty": 58.4
+      },
+      {
+        "profile": "A",
+        "job": "security_engineer",
+        "variant": "tailored",
+        "tier": 3,
+        "ats": 61.6,
+        "ats_without_penalty": 61.6
+      },
+      {
+        "profile": "A",
+        "job": "security_engineer",
+        "variant": "weak_verbs",
+        "tier": 1,
+        "ats": 56.5,
+        "ats_without_penalty": 56.5
+      },
+      {
+        "profile": "A",
+        "job": "security_engineer",
+        "variant": "no_skills",
+        "tier": 1,
+        "ats": 58.0,
+        "ats_without_penalty": 58.0
+      },
+      {
+        "profile": "A",
+        "job": "security_engineer",
+        "variant": "keyword_stuffed",
+        "tier": 1,
+        "ats": 50.7,
+        "ats_without_penalty": 57.6
+      },
+      {
+        "profile": "A",
+        "job": "security_engineer",
+        "variant": "unstructured",
+        "tier": 0,
+        "ats": 52.1,
+        "ats_without_penalty": 52.1
+      },
+      {
+        "profile": "A",
+        "job": "security_engineer",
+        "variant": "sparse",
+        "tier": 0,
+        "ats": 45.2,
+        "ats_without_penalty": 45.2
+      },
+      {
+        "profile": "B",
+        "job": "frontend_engineer",
+        "variant": "baseline",
+        "tier": 2,
+        "ats": 89.3,
+        "ats_without_penalty": 89.3
+      },
+      {
+        "profile": "B",
+        "job": "frontend_engineer",
+        "variant": "improved",
+        "tier": 2,
+        "ats": 86.5,
+        "ats_without_penalty": 86.5
+      },
+      {
+        "profile": "B",
+        "job": "frontend_engineer",
+        "variant": "tailored",
+        "tier": 3,
+        "ats": 92.7,
+        "ats_without_penalty": 92.7
+      },
+      {
+        "profile": "B",
+        "job": "frontend_engineer",
+        "variant": "weak_verbs",
+        "tier": 1,
+        "ats": 79.9,
+        "ats_without_penalty": 79.9
+      },
+      {
+        "profile": "B",
+        "job": "frontend_engineer",
+        "variant": "no_skills",
+        "tier": 1,
+        "ats": 84.9,
+        "ats_without_penalty": 84.9
+      },
+      {
+        "profile": "B",
+        "job": "frontend_engineer",
+        "variant": "keyword_stuffed",
+        "tier": 1,
+        "ats": 77.4,
+        "ats_without_penalty": 88.0
+      },
+      {
+        "profile": "B",
+        "job": "frontend_engineer",
+        "variant": "unstructured",
+        "tier": 0,
+        "ats": 81.3,
+        "ats_without_penalty": 81.3
+      },
+      {
+        "profile": "B",
+        "job": "frontend_engineer",
+        "variant": "sparse",
+        "tier": 0,
+        "ats": 53.4,
+        "ats_without_penalty": 53.4
+      },
+      {
+        "profile": "B",
+        "job": "security_analyst",
+        "variant": "baseline",
+        "tier": 2,
+        "ats": 74.0,
+        "ats_without_penalty": 74.0
+      },
+      {
+        "profile": "B",
+        "job": "security_analyst",
+        "variant": "improved",
+        "tier": 2,
+        "ats": 71.6,
+        "ats_without_penalty": 71.6
+      },
+      {
+        "profile": "B",
+        "job": "security_analyst",
+        "variant": "tailored",
+        "tier": 3,
+        "ats": 73.5,
+        "ats_without_penalty": 73.5
+      },
+      {
+        "profile": "B",
+        "job": "security_analyst",
+        "variant": "weak_verbs",
+        "tier": 1,
+        "ats": 45.6,
+        "ats_without_penalty": 45.6
+      },
+      {
+        "profile": "B",
+        "job": "security_analyst",
+        "variant": "no_skills",
+        "tier": 1,
+        "ats": 47.8,
+        "ats_without_penalty": 47.8
+      },
+      {
+        "profile": "B",
+        "job": "security_analyst",
+        "variant": "keyword_stuffed",
+        "tier": 1,
+        "ats": 62.7,
+        "ats_without_penalty": 71.3
+      },
+      {
+        "profile": "B",
+        "job": "security_analyst",
+        "variant": "unstructured",
+        "tier": 0,
+        "ats": 63.7,
+        "ats_without_penalty": 63.7
+      },
+      {
+        "profile": "B",
+        "job": "security_analyst",
+        "variant": "sparse",
+        "tier": 0,
+        "ats": 26.5,
+        "ats_without_penalty": 26.5
+      },
+      {
+        "profile": "B",
+        "job": "fullstack_developer",
+        "variant": "baseline",
+        "tier": 2,
+        "ats": 63.4,
+        "ats_without_penalty": 63.4
+      },
+      {
+        "profile": "B",
+        "job": "fullstack_developer",
+        "variant": "improved",
+        "tier": 2,
+        "ats": 60.6,
+        "ats_without_penalty": 60.6
+      },
+      {
+        "profile": "B",
+        "job": "fullstack_developer",
+        "variant": "tailored",
+        "tier": 3,
+        "ats": 89.7,
+        "ats_without_penalty": 89.7
+      },
+      {
+        "profile": "B",
+        "job": "fullstack_developer",
+        "variant": "weak_verbs",
+        "tier": 1,
+        "ats": 57.5,
+        "ats_without_penalty": 57.5
+      },
+      {
+        "profile": "B",
+        "job": "fullstack_developer",
+        "variant": "no_skills",
+        "tier": 1,
+        "ats": 48.4,
+        "ats_without_penalty": 48.4
+      },
+      {
+        "profile": "B",
+        "job": "fullstack_developer",
+        "variant": "keyword_stuffed",
+        "tier": 1,
+        "ats": 54.2,
+        "ats_without_penalty": 61.6
+      },
+      {
+        "profile": "B",
+        "job": "fullstack_developer",
+        "variant": "unstructured",
+        "tier": 0,
+        "ats": 57.1,
+        "ats_without_penalty": 57.1
+      },
+      {
+        "profile": "B",
+        "job": "fullstack_developer",
+        "variant": "sparse",
+        "tier": 0,
+        "ats": 16.4,
+        "ats_without_penalty": 16.4
+      },
+      {
+        "profile": "C",
+        "job": "ml_cv_engineer",
+        "variant": "baseline",
+        "tier": 2,
+        "ats": 67.8,
+        "ats_without_penalty": 67.8
+      },
+      {
+        "profile": "C",
+        "job": "ml_cv_engineer",
+        "variant": "improved",
+        "tier": 2,
+        "ats": 69.4,
+        "ats_without_penalty": 69.4
+      },
+      {
+        "profile": "C",
+        "job": "ml_cv_engineer",
+        "variant": "tailored",
+        "tier": 3,
+        "ats": 72.7,
+        "ats_without_penalty": 72.7
+      },
+      {
+        "profile": "C",
+        "job": "ml_cv_engineer",
+        "variant": "weak_verbs",
+        "tier": 1,
+        "ats": 71.6,
+        "ats_without_penalty": 71.6
+      },
+      {
+        "profile": "C",
+        "job": "ml_cv_engineer",
+        "variant": "no_skills",
+        "tier": 1,
+        "ats": 70.2,
+        "ats_without_penalty": 70.2
+      },
+      {
+        "profile": "C",
+        "job": "ml_cv_engineer",
+        "variant": "keyword_stuffed",
+        "tier": 1,
+        "ats": 62.8,
+        "ats_without_penalty": 71.39999999999999
+      },
+      {
+        "profile": "C",
+        "job": "ml_cv_engineer",
+        "variant": "unstructured",
+        "tier": 0,
+        "ats": 67.5,
+        "ats_without_penalty": 67.5
+      },
+      {
+        "profile": "C",
+        "job": "ml_cv_engineer",
+        "variant": "sparse",
+        "tier": 0,
+        "ats": 52.4,
+        "ats_without_penalty": 52.4
+      },
+      {
+        "profile": "C",
+        "job": "backend_java_engineer",
+        "variant": "baseline",
+        "tier": 2,
+        "ats": 71.7,
+        "ats_without_penalty": 71.7
+      },
+      {
+        "profile": "C",
+        "job": "backend_java_engineer",
+        "variant": "improved",
+        "tier": 2,
+        "ats": 73.2,
+        "ats_without_penalty": 73.2
+      },
+      {
+        "profile": "C",
+        "job": "backend_java_engineer",
+        "variant": "tailored",
+        "tier": 3,
+        "ats": 75.0,
+        "ats_without_penalty": 75.0
+      },
+      {
+        "profile": "C",
+        "job": "backend_java_engineer",
+        "variant": "weak_verbs",
+        "tier": 1,
+        "ats": 65.8,
+        "ats_without_penalty": 65.8
+      },
+      {
+        "profile": "C",
+        "job": "backend_java_engineer",
+        "variant": "no_skills",
+        "tier": 1,
+        "ats": 70.4,
+        "ats_without_penalty": 70.4
+      },
+      {
+        "profile": "C",
+        "job": "backend_java_engineer",
+        "variant": "keyword_stuffed",
+        "tier": 1,
+        "ats": 66.7,
+        "ats_without_penalty": 75.8
+      },
+      {
+        "profile": "C",
+        "job": "backend_java_engineer",
+        "variant": "unstructured",
+        "tier": 0,
+        "ats": 67.6,
+        "ats_without_penalty": 67.6
+      },
+      {
+        "profile": "C",
+        "job": "backend_java_engineer",
+        "variant": "sparse",
+        "tier": 0,
+        "ats": 53.8,
+        "ats_without_penalty": 53.8
+      },
+      {
+        "profile": "C",
+        "job": "android_developer",
+        "variant": "baseline",
+        "tier": 2,
+        "ats": 73.4,
+        "ats_without_penalty": 73.4
+      },
+      {
+        "profile": "C",
+        "job": "android_developer",
+        "variant": "improved",
+        "tier": 2,
+        "ats": 74.8,
+        "ats_without_penalty": 74.8
+      },
+      {
+        "profile": "C",
+        "job": "android_developer",
+        "variant": "tailored",
+        "tier": 3,
+        "ats": 75.7,
+        "ats_without_penalty": 75.7
+      },
+      {
+        "profile": "C",
+        "job": "android_developer",
+        "variant": "weak_verbs",
+        "tier": 1,
+        "ats": 69.2,
+        "ats_without_penalty": 69.2
+      },
+      {
+        "profile": "C",
+        "job": "android_developer",
+        "variant": "no_skills",
+        "tier": 1,
+        "ats": 70.5,
+        "ats_without_penalty": 70.5
+      },
+      {
+        "profile": "C",
+        "job": "android_developer",
+        "variant": "keyword_stuffed",
+        "tier": 1,
+        "ats": 67.2,
+        "ats_without_penalty": 76.4
+      },
+      {
+        "profile": "C",
+        "job": "android_developer",
+        "variant": "unstructured",
+        "tier": 0,
+        "ats": 71.0,
+        "ats_without_penalty": 71.0
+      },
+      {
+        "profile": "C",
+        "job": "android_developer",
+        "variant": "sparse",
+        "tier": 0,
+        "ats": 25.0,
+        "ats_without_penalty": 25.0
+      }
+    ]
+  }
+}

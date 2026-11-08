@@ -1,0 +1,64 @@
+Rohan Mehta
+Software Engineer
+India | rohan.mehta@example.com | +91 90000 00002 | github.com/example-b | linkedin.com/in/example-b
+
+SUMMARY
+Computer Science undergraduate and frontend-focused software engineer with startup experience at a US fintech and an Indian Physical AI company, working across React, Next.js, client-side security testing and IoT data tooling.
+
+TECHNICAL SKILLS
+Programming Languages: C++, Python, Java, JavaScript, TypeScript, SQL
+Frontend: React, Next.js, TypeScript, HTML5, CSS3, Tailwind CSS
+Backend: Node.js, Express.js, FastAPI, REST APIs
+Databases: MySQL, MongoDB, Firebase
+Cybersecurity: OWASP, Burp Suite, Wireshark, JWT, OAuth, Client-side Security Testing
+DevOps & Tools: Docker, Docker Compose, GitHub Actions, Nginx, Linux, Git
+Cloud & Deployment: AWS, Render, Railway, Vercel
+Machine Learning: PyTorch, OpenCV, NumPy, Pandas
+Tools & Design: Figma, Canva, Postman, VS Code, Three.js
+
+EXPERIENCE
+Junior Developer / Designer | 2026
+Rootpay (US-based fintech startup)
+- Built secure, performant and user-friendly web experiences as a Frontend Engineer using React and Next.js.
+- Strengthened client-side security through anti-tampering techniques and frontend security testing.
+- Optimized the product's SEO and Generative Engine Optimization (GEO), improving discoverability across traditional search engines and AI-powered search platforms.
+- Refined the user interface continuously for a seamless experience in a fast-paced startup environment.
+Junior Developer | 2026
+DataDensity (Physical AI startup)
+- Developed data collection and visualization interfaces in Next.js for AI training pipelines combining IMU sensor data and camera footage.
+- Improved data workflows and supporting tools for efficient collection, processing and visualization of training data for robotics and computer vision.
+Designing Freelancer | 2022 - 2024
+Self-employed
+- Designed brand-consistent digital assets in Canva and Figma for clients across social media, business, education and marketing.
+- Collaborated directly with clients to translate requirements into modern designs while ensuring timely delivery.
+Technical Coordinator | 2026
+AIML Hub, JIIT
+- Lead technical initiatives for a community of 100+ AI and ML enthusiasts, organizing workshops, coding sessions and technical events.
+
+PROJECTS
+KIWI - Git-inspired Version Control System
+Java | SHA-1 | CLI
+- Built a version control system in Java with content-addressable object storage, staging, commits, branching and history tracking.
+BudgetPe - AI Personal Finance Platform
+JavaScript | React | Node.js | MongoDB
+- Developed an AI-powered personal finance platform that analyzes transaction history, categorizes expenses and provides personalized budgeting insights.
+Naughty Pikachu - Real-time Chat
+JavaScript | WebSocket | Node.js | HTML | CSS
+- Built a lightweight real-time chat application with WebSockets and Node.js supporting instant messaging and temporary local message storage.
+Jolly Joysticks - Cross-platform AI Desktop Client
+Python | PyQt | AI APIs
+- Developed a cross-platform Python/PyQt desktop client that integrates multiple AI models into one interface on Windows, Linux and macOS.
+Laser Communication IoT
+C++ | Arduino | IoT | Embedded Systems
+- Built an IoT optical data-transmission system using laser modules and optical fibers with C++ on Arduino.
+Time Complexity Beauty
+Python | LaTeX | Algorithms
+- Benchmarked the Rabin-Karp algorithm across datasets of varying sizes to validate the Master Theorem and visualized empirical time complexity.
+
+EDUCATION
+Jaypee Institute of Information Technology | 2024 - 2028 (ongoing)
+B.Tech, Computer Science
+Senior Secondary (Class XII) | 2008 - 2023
+
+KEYWORDS
+C++, Python, Java, JavaScript, TypeScript, SQL, React, Next.js, TypeScript, HTML5, results-driven, team player, hardworking, synergy, go-getter, detail-oriented, dynamic, self-starter, C++, Python, Java, JavaScript, TypeScript, SQL, React, Next.js, TypeScript, HTML5, results-driven, team player, hardworking, synergy, go-getter, detail-oriented, dynamic, self-starter, C++, Python, Java, JavaScript, TypeScript, SQL, React, Next.js, TypeScript, HTML5, results-driven, team player, hardworking, synergy, go-getter, detail-oriented, dynamic, self-starter, C++, Python, Java, JavaScript, TypeScript, SQL, React, Next.js, TypeScript, HTML5, results-driven, team player, hardworking, synergy, go-getter, detail-oriented, dynamic, self-starter

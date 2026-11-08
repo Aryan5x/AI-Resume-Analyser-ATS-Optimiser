@@ -1,0 +1,37 @@
+# Optional containerised setup: PostgreSQL 16 + the FastAPI app (which also serves the HTML/CSS/JS frontend).
+# With Supabase you don't need the db service: set DATABASE_URL in .env to your Supabase connection string.
+#   docker compose up --build        -> http://localhost:8000
+# Model artifacts in ./models must exist first (python ml/scripts/train_all.py).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: resume_analyzer
+      POSTGRES_USER: resume_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_app}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./database/postgres/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/postgres/02_routines.sql:/docker-entrypoint-initdb.d/02_routines.sql:ro
+      - ./database/postgres/03_seed.sql:/docker-entrypoint-initdb.d/03_seed.sql:ro
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U resume_app -d resume_analyzer"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://resume_app:${POSTGRES_PASSWORD:-change_me_app}@db:5432/resume_analyzer
+    volumes:
+      - ./models:/app/models:ro
+      - ./uploads:/app/uploads
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pg_data:

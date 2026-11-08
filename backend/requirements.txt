@@ -1,0 +1,58 @@
+# Web / API
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+email-validator>=2.1
+python-multipart>=0.0.9
+python-jose[cryptography]>=3.3
+bcrypt>=4.1
+httpx>=0.27
+
+# Database: PostgreSQL / Supabase via psycopg 3 (MySQL alternative via PyMySQL; SQLite for tests)
+SQLAlchemy>=2.0.23
+alembic>=1.12
+psycopg[binary]>=3.1
+PyMySQL>=1.1
+cryptography>=42
+PyJWT[crypto]>=2.8   # Supabase access-token verification (JWKS / ES256)
+
+# Document processing
+pymupdf>=1.24
+python-docx>=1.1
+reportlab>=4.0
+
+# NLP / ML
+numpy>=1.26
+pandas>=2.2
+scipy>=1.11
+scikit-learn>=1.5
+xgboost>=2.0
+joblib>=1.4
+nltk>=3.8
+spacy>=3.7
+gensim>=4.3
+sentence-transformers>=3.0
+torch>=2.2
+
+# Generative AI providers (optional at runtime; rule-based fallback without keys)
+anthropic>=2.6
+google-genai>=2.23
+openai>=1.40
+
+# Payments
+razorpay>=1.4
+
+# Notebooks, plots, tests
+matplotlib>=3.8
+seaborn>=0.13
+jupyter>=1.0
+nbformat>=5.9
+nbconvert>=7.0
+pytest>=8.0
+pgserver>=0.1   # optional: throw-away local PostgreSQL for the PL/pgSQL tests
+requests>=2.31
+
+# After install:
+#   python -m spacy download en_core_web_sm
+#   python -c "import nltk; [nltk.download(p) for p in ('stopwords','wordnet','omw-1.4','punkt_tab')]"

@@ -1,0 +1,46 @@
+Aarav Kapoor
+B.Tech, Mathematics & Computing | Software Engineering & Applied AI
+Noida, India | aarav.kapoor@example.com | +91 90000 00001 | github.com/example-a | linkedin.com/in/example-a
+
+SUMMARY
+Mathematics and Computing undergraduate who builds end-to-end: secure networked systems in Java, data-driven backends in Python with FastAPI and PostgreSQL, and local AI tools that adapt to the hardware they run on.
+
+EDUCATION
+Jaypee Institute of Information Technology | 2025 - 2029 (expected)
+B.Tech, Mathematics and Computing
+Paramount International School, Dwarka
+Class XII
+
+PROJECTS
+Rooftop - Cross-Platform P2P File Sharing System
+Java 22 | JavaScript | HTML | CSS | TCP/UDP | Cryptography
+- Made a file sharing app that works on different devices.
+- Worked on encryption and pairing for the app.
+- Was responsible for making transfers resume if they fail.
+OORVAR - Agricultural Supply-Chain Marketplace
+Python | FastAPI | PostgreSQL
+- Helped with a marketplace website for farmers.
+- Worked on a dashboard and some prediction stuff.
+AI Resume Analyzer & ATS Optimizer
+Python | NLP | Machine Learning | React | FastAPI | LLMs
+- Made a tool that checks resumes.
+Adapt AI - Hardware-Aware Local AI Assistant
+Python | Ollama | Local AI
+- Worked on an AI assistant that runs locally.
+- Added a chat feature with file uploads.
+Vaayu - Airport Navigation & Assistance System
+C | C++ | Data Structures | Algorithms
+- Did a project about airport navigation in C++.
+
+TECHNICAL SKILLS
+Languages: C, C++, Python, Java, JavaScript, HTML, CSS
+Frameworks & Libraries: FastAPI, NumPy, Pandas, Matplotlib, scikit-learn
+Databases: PostgreSQL, MySQL
+Tools: Git, GitHub, VS Code, Render, Vercel
+Design: Canva, Figma, Photoshop
+
+LEADERSHIP & ACTIVITIES
+Technical, Management & Digital Volunteer - AIML Hub, JIIT | 2026 - Present
+- Help out with events at the AI club.
+Technical Volunteer - DICE Hub, JIIT | 2026 - Present
+- Volunteer at events.

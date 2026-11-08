@@ -1,0 +1,88 @@
+
+===== similarity =====
+TF-IDF vocab 80000 (22s)
+Word2Vec vocab 37980 (153s)
+all-MiniLM-L6-v2: 13.9 ms/doc
+all-mpnet-base-v2: 99.3 ms/doc
+bge-small-en-v1.5: 33.3 ms/doc
+                                       method  val_spearman  val_auc_good_vs_no  val_p_at_5  test_spearman  test_auc_good_vs_no  test_p_at_5  test_f1
+0  Hybrid (a=0.60 TF-IDF + bge-small-en-v1.5)        0.2264              0.6611        0.54         0.2216               0.6500       0.5357   0.6885
+1                     SBERT bge-small-en-v1.5        0.2042              0.6527        0.47         0.2276               0.6532       0.5357   0.6906
+2                                      TF-IDF        0.2040              0.6415        0.55         0.1888               0.6269       0.5214   0.6846
+3                      SBERT all-MiniLM-L6-v2        0.1637              0.6118        0.54         0.2023               0.6291       0.5429   0.6852
+4                     SBERT all-mpnet-base-v2        0.1578              0.6019        0.52         0.1845               0.6170       0.5571   0.6821
+5                                    Word2Vec        0.1548              0.6047        0.53         0.1528               0.5982       0.5071   0.6728
+6                               Skill Jaccard        0.0962              0.5615        0.41         0.1213               0.5726       0.5571   0.6779
+
+Selected: Hybrid (a=0.60 TF-IDF + bge-small-en-v1.5)  (engine method='hybrid', SBERT for semantic features: BAAI/bge-small-en-v1.5)
+----- similarity done in 433s
+
+===== fit =====
+artifact fit_classifier not loaded: FileNotFoundError: fit_classifier.pkl not found
+artifact ats_scoring_config not loaded: FileNotFoundError: ats_scoring_config.pkl not found
+artifact job_market_profiles not loaded: FileNotFoundError: job_market_profiles.pkl not found
+parsed 643 resumes / 351 JDs in 340s
+  2000/8000 pairs (61s)
+  4000/8000 pairs (119s)
+  6000/8000 pairs (176s)
+Logistic Regression  cv=0.4286 val_f1=0.4365 val_acc=0.4768
+Random Forest        cv=0.4146 val_f1=0.4157 val_acc=0.4684
+Gradient Boosting    cv=0.4152 val_f1=0.4171 val_acc=0.4654
+XGBoost              cv=0.4209 val_f1=0.4052 val_acc=0.4555
+
+Selected: Logistic Regression -> test macro-F1 0.4320 (majority baseline 0.2184)
+----- fit done in 713s
+
+===== ats =====
+default val/test Spearman: 0.222 0.1788
+tuned   val/test Spearman: 0.2362 0.2064
+adopted: tuned {'required_skills': 0.2317, 'preferred_skills': 0.0821, 'semantic_similarity': 0.4108, 'experience': 0.1034, 'keywords': 0.0848, 'education': 0.0172, 'structure': 0.07}
+component Spearman (val): {'required_skills': 0.132, 'preferred_skills': 0.044, 'semantic_similarity': 0.226, 'experience': 0.262, 'keywords': 0.038, 'education': -0.0, 'structure': -0.047}
+artifact ats_scoring_config not loaded: FileNotFoundError: ats_scoring_config.pkl not found
+artifact job_market_profiles not loaded: FileNotFoundError: job_market_profiles.pkl not found
+variant
+tailored           76.5
+keyword_stuffed    70.6
+baseline           69.3
+improved           68.8
+unstructured       64.0
+no_skills          62.9
+weak_verbs         62.5
+sparse             37.3
+----- ats done in 38s
+
+===== market =====
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Workspace\workspace\scratch-workspaces\97a9fd90-7ee5-410c-b705-6ad902e728ba\4d790f4d-4856-42df-8c6a-dd3282025004\scratch-2026-11-07-166e21\ml\scripts\train_all.py", line 99, in <module>
+    main()
+  File "C:\Users\Aryan Sharma\AppData\Local\Workspace\workspace\scratch-workspaces\97a9fd90-7ee5-410c-b705-6ad902e728ba\4d790f4d-4856-42df-8c6a-dd3282025004\scratch-2026-11-07-166e21\ml\scripts\train_all.py", line 94, in main
+    globals()[f"step_{s}"]()
+  File "C:\Users\Aryan Sharma\AppData\Local\Workspace\workspace\scratch-workspaces\97a9fd90-7ee5-410c-b705-6ad902e728ba\4d790f4d-4856-42df-8c6a-dd3282025004\scratch-2026-11-07-166e21\ml\scripts\train_all.py", line 83, in step_market
+    r = build_market_profiles.run()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aryan Sharma\AppData\Local\Workspace\workspace\scratch-workspaces\97a9fd90-7ee5-410c-b705-6ad902e728ba\4d790f4d-4856-42df-8c6a-dd3282025004\scratch-2026-11-07-166e21\ml\training\build_market_profiles.py", line 105, in run
+    postings = build_postings_profiles(ex)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aryan Sharma\AppData\Local\Workspace\workspace\scratch-workspaces\97a9fd90-7ee5-410c-b705-6ad902e728ba\4d790f4d-4856-42df-8c6a-dd3282025004\scratch-2026-11-07-166e21\ml\training\build_market_profiles.py", line 72, in build_postings_profiles
+    df["company"] = df["company_name"].map(_canon_company)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\series.py", line 4675, in map
+    new_values = self._map_values(func, na_action=na_action)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\base.py", line 1020, in _map_values
+    return arr.map(mapper, na_action=na_action)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\arrow\array.py", line 1737, in map
+    return super().map(mapper, na_action)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\arrays\base.py", line 2692, in map
+    return map_array(self, mapper, na_action=na_action)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\algorithms.py", line 1710, in map_array
+    return lib.map_infer(values, mapper)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/lib.pyx", line 3071, in pandas._libs.lib.map_infer
+  File "C:\Users\Aryan Sharma\AppData\Local\Workspace\workspace\scratch-workspaces\97a9fd90-7ee5-410c-b705-6ad902e728ba\4d790f4d-4856-42df-8c6a-dd3282025004\scratch-2026-11-07-166e21\ml\training\build_market_profiles.py", line 48, in _canon_company
+    n = (name or "").strip().lower()
+        ^^^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'strip'

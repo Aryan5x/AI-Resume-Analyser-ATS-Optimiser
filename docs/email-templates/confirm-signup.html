@@ -1,0 +1,15 @@
+<!-- Supabase: Authentication > Emails > Templates > "Confirm signup". Subject: Confirm your ResumeIQ account -->
+<div style="margin:0;padding:32px 12px;background:#f6f6fb;font-family:Inter,Segoe UI,Arial,sans-serif;color:#0f1222">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #e4e4ef">
+    <tr><td style="background:linear-gradient(135deg,#7c3aed,#6d4aff 45%,#2563eb);padding:28px 32px;color:#ffffff">
+      <div style="font-size:20px;font-weight:800;letter-spacing:-.02em">ResumeIQ</div>
+      <div style="font-size:14px;opacity:.85;margin-top:4px">AI Resume Analyzer &amp; ATS Optimizer</div>
+    </td></tr>
+    <tr><td style="padding:32px">
+      <h1 style="margin:0 0 12px;font-size:22px;letter-spacing:-.02em">Confirm your e-mail</h1>
+      <p style="margin:0 0 20px;line-height:1.6;color:#4a5068">Welcome! Please confirm <b>{{ .Email }}</b> to activate your account and start analysing your resume.</p>
+      <p style="margin:0 0 24px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#6d4aff;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:11px">Confirm my account</a></p>
+      <p style="margin:0;font-size:13px;line-height:1.6;color:#7c829b">If you didn't create a ResumeIQ account, you can ignore this e-mail.</p>
+    </td></tr>
+  </table>
+</div>

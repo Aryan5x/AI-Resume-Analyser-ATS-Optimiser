@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("resumeiq.theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing · ResumeIQ</title>
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js" defer></script>
+  <script type="module" src="/assets/js/pages/pricing.js"></script>
+</head>
+<body data-barba="wrapper">
+<main class="content" data-barba="container" data-barba-namespace="pricing" data-module="/assets/js/pages/pricing.js">
+  <div style="text-align:center;max-width:720px;margin:0 auto 22px">
+    <h1>Simple pricing</h1>
+    <p class="text-2">Start free with the full analysis. Upgrade to Pro for project ideas, company-specific edits and a roadmap.</p>
+    <div class="toggle mt-s"><button class="active" data-int="month">Monthly</button><button data-int="year">Yearly <span class="badge success" id="save"></span></button></div>
+  </div>
+  <div class="grid g2" style="max-width:920px;margin:0 auto" id="cards"></div>
+  <div class="card mt" style="max-width:920px;margin-left:auto;margin-right:auto"><h3>Compare plans</h3><div class="table-wrap" id="matrix"></div></div>
+  <div style="max-width:920px;margin:24px auto 0">
+    <h3>Frequently asked questions</h3>
+    <details class="faq"><summary>Is the ATS score what employers see?</summary><p class="text-2 mt-s">No. It's an estimate from this application's own models (skill coverage, semantic similarity, keywords, experience, education and structure). Employers use proprietary ATS software whose scoring is not public.</p></details>
+    <details class="faq"><summary>Will the AI make up achievements?</summary><p class="text-2 mt-s">No. Every suggestion passes a fabrication guard that blocks new numbers, metrics or technologies not already in your resume. You approve every change.</p></details>
+    <details class="faq"><summary>Where does company-specific advice come from?</summary><p class="text-2 mt-s">Actual requirements come only from the job description you paste. Market signals come from 785k real 2023 job postings (data_jobs dataset) and are labelled as inferred. We don't claim to know any company's internal hiring criteria.</p></details>
+    <details class="faq"><summary>How are payments handled?</summary><p class="text-2 mt-s">Through Razorpay. Card details go straight to Razorpay and are never stored by us. Pro activates only after our server verifies the payment signature.</p></details>
+    <details class="faq"><summary>Can I cancel?</summary><p class="text-2 mt-s">Yes, any time from Profile &amp; Billing. You keep Pro until the end of the period you paid for. Subscriptions don't auto-renew; you can buy another period whenever you like.</p></details>
+  </div>
+</main>
+</body>
+</html>

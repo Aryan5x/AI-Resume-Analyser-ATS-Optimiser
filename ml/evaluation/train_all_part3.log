@@ -1,0 +1,48 @@
+
+===== skills =====
+                                  method  precision  recall    f1  tp  fp  fn  f1_real_only
+                         Naive substring      0.431    0.90 0.583  90 119  10         0.562
+                        Regex dictionary      0.824    0.70 0.757  70  15  30         0.722
+                          spaCy NER only      0.960    0.24 0.384  24   1  76         0.408
+Full extractor (PhraseMatcher + context)      0.918    0.89 0.904  89   8  11         0.888
+taxonomy coverage of annotated mentions: 74.1% (100 in taxonomy, 35 out of vocabulary)
+----- skills done in 29s
+
+===== fit =====
+feature code changed since the cache was built: recomputing
+artifact job_market_profiles not loaded: FileNotFoundError: job_market_profiles.pkl not found
+parsed 643 resumes / 351 JDs in 335s
+  2000/8000 pairs (76s)
+  4000/8000 pairs (148s)
+  6000/8000 pairs (221s)
+Logistic Regression  cv=0.4298 val_f1=0.4352 val_acc=0.4768
+Random Forest        cv=0.4144 val_f1=0.4198 val_acc=0.4722
+Gradient Boosting    cv=0.4234 val_f1=0.4251 val_acc=0.4730
+XGBoost              cv=0.4213 val_f1=0.4103 val_acc=0.4608
+
+Selected: Logistic Regression -> test macro-F1 0.4355 (majority baseline 0.2184)
+----- fit done in 763s
+
+===== ats =====
+default val/test Spearman: 0.2194 0.1773
+tuned   val/test Spearman: 0.2344 0.2053
+adopted: tuned {'required_skills': 0.2317, 'preferred_skills': 0.0821, 'semantic_similarity': 0.4108, 'experience': 0.1034, 'keywords': 0.0848, 'education': 0.0172, 'structure': 0.07}
+component Spearman (val): {'required_skills': 0.127, 'preferred_skills': 0.045, 'semantic_similarity': 0.226, 'experience': 0.262, 'keywords': 0.038, 'education': -0.0, 'structure': -0.042}
+artifact job_market_profiles not loaded: FileNotFoundError: job_market_profiles.pkl not found
+variant
+tailored           76.6
+baseline           70.5
+improved           69.4
+unstructured       64.6
+weak_verbs         63.8
+no_skills          63.5
+keyword_stuffed    62.3
+sparse             38.3
+----- ats done in 30s
+
+===== market =====
+10 posting roles, 32 companies, 43 resume categories
+Google 488 ['Business Analyst', 'Cloud Engineer', 'Data Analyst', 'Data Engineer', 'Data Scientist', 'Senior Data Scientist', 'Software Engineer'] ['Python', 'SQL', 'R', 'Java', 'Go', 'C++', 'Looker', 'JavaScript']
+Amazon 2147 ['Business Analyst', 'Cloud Engineer', 'Data Analyst', 'Data Engineer', 'Data Scientist', 'Machine Learning Engineer', 'Senior Data Analyst', 'Senior Data Engineer', 'Senior Data Scientist', 'Software Engineer'] ['AWS', 'SQL', 'Python', 'Java', 'Redshift', 'Tableau', 'Excel', 'R']
+NVIDIA 230 ['Data Scientist', 'Machine Learning Engineer', 'Senior Data Engineer', 'Software Engineer'] ['Python', 'Apache Spark', 'Linux', 'Kubernetes', 'SQL', 'C++', 'PyTorch', 'Docker']
+----- market done in 106s

@@ -1,0 +1,46 @@
+Aarav Kapoor
+B.Tech, Mathematics & Computing | Software Engineering & Applied AI
+Noida, India | aarav.kapoor@example.com | +91 90000 00001 | github.com/example-a | linkedin.com/in/example-a
+
+SUMMARY
+Mathematics and Computing undergraduate who builds end-to-end systems: secure networked applications in Java, data-driven backends in Python with FastAPI and PostgreSQL, and local AI tools that adapt to the hardware they run on.
+
+TECHNICAL SKILLS
+Languages: C, C++, Python, Java, JavaScript, HTML, CSS
+Frameworks & Libraries: FastAPI, NumPy, Pandas, Matplotlib, scikit-learn
+Databases: PostgreSQL, MySQL
+Tools: Git, GitHub, VS Code, Render, Vercel
+Design: Canva, Figma, Photoshop
+
+PROJECTS
+Rooftop - Cross-Platform P2P File Sharing System
+Java 22 | JavaScript | HTML | CSS | TCP/UDP | Cryptography
+- Built a cross-platform file-sharing application for secure file and text transfer across Windows, macOS, Linux, Android and iOS over local networks.
+- Implemented end-to-end encryption with AES-256-GCM, ECDH and SPAKE2, with QR-based device pairing and PIN authentication.
+- Developed resumable transfer protocols with automatic retries and SHA-256 integrity verification to guarantee data completeness.
+OORVAR - Agricultural Supply-Chain Marketplace
+Python | FastAPI | PostgreSQL
+- Co-developed a stubble-to-biomass marketplace connecting agricultural producers with biomass-consuming industries using Python, FastAPI and PostgreSQL.
+- Engineered a role-based dashboard for buyers to negotiate prices and integrated harvest predictions to automate stubble listings.
+AI Resume Analyzer & ATS Optimizer
+Python | NLP | Machine Learning | React | FastAPI | LLMs
+- Built an AI-powered tool with NLP and machine learning that evaluates ATS compatibility, identifies skill gaps and gives actionable recommendations to improve resume quality and job relevance.
+Adapt AI - Hardware-Aware Local AI Assistant
+Python | Ollama | Local AI
+- Created a local AI assistant that profiles system RAM/VRAM to recommend and run the most suitable Ollama models.
+- Built an interactive chat workspace supporting file attachments, contextual queries and isolated Python execution.
+Vaayu - Airport Navigation & Assistance System
+C | C++ | Data Structures | Algorithms
+- Designed an algorithmic airport navigation system in C/C++ providing structured route guidance and passenger transit support.
+
+EDUCATION
+Jaypee Institute of Information Technology | 2025 - 2029 (expected)
+B.Tech, Mathematics and Computing
+Paramount International School, Dwarka
+Class XII
+
+LEADERSHIP & ACTIVITIES
+Technical, Management & Digital Volunteer - AIML Hub, JIIT | 2026 - Present
+- Co-organize technical events, workshops and community activities for the university's AI/ML student community and manage the hub's digital responsibilities.
+Technical Volunteer - DICE Hub, JIIT | 2026 - Present
+- Support technical coordination and execution of workshops and events, driving student engagement.

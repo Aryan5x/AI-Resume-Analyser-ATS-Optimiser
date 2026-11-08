@@ -1,0 +1,52 @@
+Ishaan Bansal
+B.Tech Computer Science (CGPA 9.96/10)
+Noida, Uttar Pradesh | ishaan.bansal@example.com | +91 90000 00003 | linkedin.com/in/example-c
+
+SUMMARY
+CS undergraduate (CGPA 9.96, JIIT) passionate about building developer communities and driving data-driven decision making. Active member of AI-TRONICS Club with hands-on project experience.
+
+EXPERIENCE
+Software Engineering Virtual Experience | May 2025 - Aug 2025
+JPMorgan Chase & Co. (Forage)
+- Built some APIs in a virtual internship.
+- Used Kafka and H2.
+- Made an app that some people used to track calories.
+- Made the app faster.
+Member | 2020 - 2025
+AI-TRONICS Club, JIIT
+- Helped projects get done.
+- used Java and REST APIs.
+- Participated in a Snapchat event.
+
+EDUCATION
+Jaypee Institute of Information Technology | Aug 2025 - Jun 2029
+Bachelor of Technology in Computer Science
+Gyanshree School | 2024 - 2025
+XII, CBSE
+Gyanshree School
+X, CBSE
+
+PROJECTS
+VisionSense - Real-time Hand Gesture Recognition
+Python | OpenCV | MediaPipe | NumPy
+- Made a hand gesture project with a webcam.
+- Worked on detecting gestures.
+- Made it run in real time.
+- Added overlays.
+NutriGenAI - Personalized Diet Planning
+Android (Java) | Python (ML) | REST APIs | Firebase
+- Made a diet app.
+- Worked on recommendations.
+- Made the backend.
+- Made the Android screens.
+
+TECHNICAL SKILLS
+Languages: Java, Python, C++, C, JavaScript, HTML/CSS
+Frameworks & Libraries: React, Node.js, Express, OpenCV, MediaPipe
+Databases: MongoDB, MySQL, Firebase
+Tools: Git, Android Studio
+Concepts: Object-Oriented Programming, Data Structures & Algorithms, REST APIs
+
+ACHIEVEMENTS
+- Got a scholarship.
+- Did DSA problems.

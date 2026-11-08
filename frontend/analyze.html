@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("resumeiq.theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New analysis · ResumeIQ</title>
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js" defer></script>
+  <script type="module" src="/assets/js/pages/analyze.js"></script>
+</head>
+<body data-barba="wrapper">
+<main class="content" data-barba="container" data-barba-namespace="analyze" data-module="/assets/js/pages/analyze.js">
+  <div class="page-head"><div><h1>New analysis</h1><p>Compare a resume (or a saved version) with a job description.</p></div></div>
+  <div class="grid g-2-1">
+    <form class="card" id="form">
+      <div class="grid g2">
+        <div class="field"><label for="resume">Resume</label><select id="resume" required></select></div>
+        <div class="field"><label for="version">Version (optional)</label><select id="version"><option value="">Original upload</option></select></div>
+        <div class="field"><label for="jobTitle">Job title (optional)</label><input id="jobTitle" type="text" maxlength="200" placeholder="Detected automatically if empty"></div>
+        <div class="field"><label for="company">Company (optional)</label><input id="company" type="text" maxlength="120"></div>
+      </div>
+      <div class="field"><label for="jd">Job description</label>
+        <textarea id="jd" rows="14" placeholder="Paste the full job description, including requirements and responsibilities…" required></textarea>
+        <div class="hint" id="jdCount">0 words</div></div>
+      <div class="row between"><span class="small muted" id="quota"></span><button class="btn lg" id="go" type="submit">Analyze resume</button></div>
+    </form>
+    <div class="stack">
+      <div class="card"><h3>What happens</h3>
+        <ol class="small text-2" style="padding-left:18px;margin:0">
+          <li>The job description is parsed into required and preferred skills, years, education and responsibilities.</li>
+          <li>Your resume is compared with it using the selected semantic model, skill coverage, keyword TF-IDF, experience and structure checks.</li>
+          <li>You get an estimated, explainable ATS score with prioritised suggestions.</li>
+        </ol></div>
+      <div class="disclaimer">The score is an estimate produced by this application's own models. It is not the score from any employer's proprietary ATS.</div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

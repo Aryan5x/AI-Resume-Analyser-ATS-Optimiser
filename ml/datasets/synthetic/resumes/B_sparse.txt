@@ -1,0 +1,11 @@
+Rohan Mehta
+Software Engineer
+India | rohan.mehta@example.com | +91 90000 00002 | github.com/example-b | linkedin.com/in/example-b
+
+SUMMARY
+Computer Science undergraduate and frontend-focused software engineer with startup experience at a US fintech and an Indian Physical AI company, working across React, Next.js, client-side security testing and IoT data tooling.
+
+EDUCATION
+Jaypee Institute of Information Technology | 2024 - 2028 (ongoing)
+B.Tech, Computer Science
+Senior Secondary (Class XII) | 2008 - 2023

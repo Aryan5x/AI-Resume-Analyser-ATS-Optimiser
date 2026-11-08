@@ -1,0 +1,14 @@
+Ishaan Bansal
+B.Tech Computer Science (CGPA 9.96/10)
+Noida, Uttar Pradesh | ishaan.bansal@example.com | +91 90000 00003 | linkedin.com/in/example-c
+
+SUMMARY
+Computer Science undergraduate (CGPA 9.96/10, JIIT) with project experience in machine learning, computer vision and full-stack development, and a JPMorgan Chase software engineering virtual experience building backend REST APIs.
+
+EDUCATION
+Jaypee Institute of Information Technology | Aug 2025 - Jun 2029
+Bachelor of Technology in Computer Science | CGPA 9.96/10.0
+Gyanshree School | 2024 - 2025
+XII, CBSE | Grade 96.25%
+Gyanshree School
+X, CBSE | Grade 97.4%

@@ -1,0 +1,112 @@
+
+===== skills =====
+                                  method  precision  recall    f1  tp  fp  fn  f1_real_only
+                         Naive substring      0.431    0.90 0.583  90 119  10         0.562
+                        Regex dictionary      0.833    0.70 0.761  70  14  30         0.722
+                          spaCy NER only      0.960    0.24 0.384  24   1  76         0.408
+Full extractor (PhraseMatcher + context)      0.927    0.89 0.908  89   7  11         0.888
+taxonomy coverage of annotated mentions: 74.1% (100 in taxonomy, 35 out of vocabulary)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794074994.017427   30320 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794075006.766289   30320 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+----- skills done in 40s
+
+===== classifier =====
+Logistic Regression        cv=0.8066 val_f1=0.8221 val_acc=0.8275 (245s)
+Multinomial Naive Bayes    cv=0.7066 val_f1=0.7257 val_acc=0.7294 (2s)
+Complement Naive Bayes     cv=0.7267 val_f1=0.7212 val_acc=0.7361 (2s)
+Linear SVM                 cv=0.8098 val_f1=0.8296 val_acc=0.8392 (21s)
+Random Forest              cv=0.8224 val_f1=0.8241 val_acc=0.8336 (136s)
+XGBoost                    cv=0.8327 val_f1=0.8500 val_acc=0.8571 (711s)
+
+Selected: XGBoost -> test macro-F1 0.8643, accuracy 0.8667
+----- classifier done in 1445s
+
+===== similarity =====
+TF-IDF vocab 80000 (24s)
+Word2Vec vocab 37980 (139s)
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\activations_tf.py", line 22, in <module>
+    import tf_keras as keras
+ModuleNotFoundError: No module named 'tf_keras'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\utils\import_utils.py", line 1603, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\modeling_tf_utils.py", line 38, in <module>
+    from .activations_tf import get_tf_activation
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\activations_tf.py", line 27, in <module>
+    raise ValueError(
+ValueError: Your currently installed version of Keras is Keras 3, but this is not yet supported in Transformers. Please install the backwards-compatible tf-keras package with `pip install tf-keras`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\utils\import_utils.py", line 1603, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\integrations\integration_utils.py", line 36, in <module>
+    from .. import PreTrainedModel, TFPreTrainedModel
+  File "<frozen importlib._bootstrap>", line 1229, in _handle_fromlist
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\utils\import_utils.py", line 1593, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\utils\import_utils.py", line 1605, in _get_module
+    raise RuntimeError(
+RuntimeError: Failed to import transformers.modeling_tf_utils because of the following error (look up to see its traceback):
+Your currently installed version of Keras is Keras 3, but this is not yet supported in Transformers. Please install the backwards-compatible tf-keras package with `pip install tf-keras`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Workspace\workspace\scratch-workspaces\97a9fd90-7ee5-410c-b705-6ad902e728ba\4d790f4d-4856-42df-8c6a-dd3282025004\scratch-2026-11-07-166e21\ml\scripts\train_all.py", line 99, in <module>
+    main()
+  File "C:\Users\Aryan Sharma\AppData\Local\Workspace\workspace\scratch-workspaces\97a9fd90-7ee5-410c-b705-6ad902e728ba\4d790f4d-4856-42df-8c6a-dd3282025004\scratch-2026-11-07-166e21\ml\scripts\train_all.py", line 94, in main
+    globals()[f"step_{s}"]()
+  File "C:\Users\Aryan Sharma\AppData\Local\Workspace\workspace\scratch-workspaces\97a9fd90-7ee5-410c-b705-6ad902e728ba\4d790f4d-4856-42df-8c6a-dd3282025004\scratch-2026-11-07-166e21\ml\scripts\train_all.py", line 53, in step_similarity
+    r = train_similarity.run()
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aryan Sharma\AppData\Local\Workspace\workspace\scratch-workspaces\97a9fd90-7ee5-410c-b705-6ad902e728ba\4d790f4d-4856-42df-8c6a-dd3282025004\scratch-2026-11-07-166e21\ml\training\train_similarity.py", line 171, in run
+    model = load_sbert(mname)
+            ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aryan Sharma\AppData\Local\Workspace\workspace\scratch-workspaces\97a9fd90-7ee5-410c-b705-6ad902e728ba\4d790f4d-4856-42df-8c6a-dd3282025004\scratch-2026-11-07-166e21\ml\training\train_similarity.py", line 108, in load_sbert
+    from sentence_transformers import SentenceTransformer
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\sentence_transformers\__init__.py", line 15, in <module>
+    from sentence_transformers.base.sampler import DefaultBatchSampler, MultiDatasetDefaultBatchSampler
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\sentence_transformers\base\__init__.py", line 4, in <module>
+    from .model import BaseModel
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\sentence_transformers\base\model.py", line 32, in <module>
+    from sentence_transformers.base.model_card import BaseModelCardData, generate_model_card
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\sentence_transformers\base\model_card.py", line 28, in <module>
+    from transformers.integrations import CodeCarbonCallback
+  File "<frozen importlib._bootstrap>", line 1229, in _handle_fromlist
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\utils\import_utils.py", line 1593, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\utils\import_utils.py", line 1605, in _get_module
+    raise RuntimeError(
+RuntimeError: Failed to import transformers.integrations.integration_utils because of the following error (look up to see its traceback):
+Failed to import transformers.modeling_tf_utils because of the following error (look up to see its traceback):
+Your currently installed version of Keras is Keras 3, but this is not yet supported in Transformers. Please install the backwards-compatible tf-keras package with `pip install tf-keras`.

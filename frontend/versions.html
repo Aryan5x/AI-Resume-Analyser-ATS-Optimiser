@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("resumeiq.theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Versions · ResumeIQ</title>
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js" defer></script>
+  <script type="module" src="/assets/js/pages/versions.js"></script>
+</head>
+<body data-barba="wrapper">
+<main class="content" data-barba="container" data-barba-namespace="versions" data-module="/assets/js/pages/versions.js">
+  <div class="page-head"><div><h1>Resume versions</h1><p>Tailored copies for different companies and roles. Your original upload is never modified.</p></div>
+    <div class="row"><button class="btn secondary" id="compareBtn">Compare two versions</button><button class="btn" id="newBtn">New version</button></div></div>
+  <div class="grid g-1-2">
+    <div class="card"><div class="card-head"><h3>All versions</h3><span class="small muted" id="cap"></span></div><div id="list"></div></div>
+    <div id="detail" class="stack"><div class="card empty"><div class="icon-lg" id="dIcon"></div><h3>Select a version</h3><p>Open a version to edit it, analyze it against a job, or download it as PDF or DOCX.</p></div></div>
+  </div>
+</main>
+</body>
+</html>

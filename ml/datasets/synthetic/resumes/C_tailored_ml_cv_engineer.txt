@@ -1,0 +1,52 @@
+Ishaan Bansal
+Machine Learning / Computer Vision Engineer | B.Tech Computer Science (CGPA 9.96/10)
+Noida, Uttar Pradesh | ishaan.bansal@example.com | +91 90000 00003 | linkedin.com/in/example-c
+
+SUMMARY
+Computer Science undergraduate (CGPA 9.96/10) building real-time computer vision with Python, OpenCV and MediaPipe at 20-30 FPS, and a feature-driven diet recommendation pipeline with engineered input features.
+
+TECHNICAL SKILLS
+Frameworks & Libraries: React, Node.js, Express, OpenCV, MediaPipe
+Languages: Java, Python, C++, C, JavaScript, HTML/CSS
+Databases: MongoDB, MySQL, Firebase
+Tools: Git, Android Studio
+Concepts: Object-Oriented Programming, Data Structures & Algorithms, REST APIs
+
+EXPERIENCE
+Member | 2020 - 2025
+AI-TRONICS Club, JIIT
+- Created an AR video effect for the Snapchat AR event.
+- Improved project completion rate by 30% through optimized project management.
+- Used Java and REST APIs with a client-server architecture and NoSQL databases for efficient data storage and retrieval.
+Software Engineering Virtual Experience | May 2025 - Aug 2025
+JPMorgan Chase & Co. (Forage)
+- Built backend REST APIs in Java in a simulated enterprise environment using event-driven concepts and Git-based workflows.
+- Implemented Kafka and an H2 in-memory database setup to build scalable backend REST APIs.
+- Developed and deployed a calorie-tracking application used by 100 users, built on a large food dataset with generated meals.
+- Optimized application performance using in-memory databases.
+
+PROJECTS
+VisionSense - Real-time Hand Gesture Recognition
+Python | OpenCV | MediaPipe | NumPy
+- Developed a real-time hand gesture recognition system on webcam video streams with low-latency inference.
+- Implemented landmark-based feature extraction from hand keypoints to classify gestures such as open palm, fist, heart, thumbs up and thumbs down.
+- Optimized the inference pipeline to reach 20-30 FPS real-time performance on consumer hardware.
+- Built an extensible gesture framework with confidence scoring and visual overlays for interpretability.
+NutriGenAI - Personalized Diet Planning
+Android (Java) | Python (ML) | REST APIs | Firebase
+- Built an end-to-end diet planning system that generates meal recommendations from user goals, BMI, dietary preferences and health constraints.
+- Designed a feature-driven recommendation pipeline combining domain rules with data-driven scoring.
+- Developed RESTful backend APIs for user profiles, diet generation and persistent storage.
+- Built a production-ready Android UI with onboarding, profile setup and real-time diet updates.
+
+EDUCATION
+Jaypee Institute of Information Technology | Aug 2025 - Jun 2029
+Bachelor of Technology in Computer Science | CGPA 9.96/10.0
+Gyanshree School | 2024 - 2025
+XII, CBSE | Grade 96.25%
+Gyanshree School
+X, CBSE | Grade 97.4%
+
+ACHIEVEMENTS
+- Merit-Based Haldiram Scholarship: full tuition fee waiver for academic excellence.
+- Solved 300+ Data Structures & Algorithms problems across arrays, hashing, binary search, recursion, linked lists, trees and graphs.

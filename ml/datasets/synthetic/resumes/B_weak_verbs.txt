@@ -1,0 +1,59 @@
+Rohan Mehta
+Software Engineer
+India | rohan.mehta@example.com | +91 90000 00002 | github.com/example-b | linkedin.com/in/example-b
+
+EXPERIENCE
+Junior Developer / Designer | 2026
+Rootpay (US-based fintech startup)
+- Worked on the frontend of the website.
+- Was responsible for some security things on the frontend.
+- Did SEO for the product.
+- Made UI changes.
+Junior Developer | 2026
+DataDensity (Physical AI startup)
+- Worked on data collection screens.
+- Helped with data workflows.
+Designing Freelancer | 2022 - 2024
+Self-employed
+- Made designs for clients.
+- Talked to clients about what they wanted.
+Technical Coordinator | 2026
+AIML Hub, JIIT
+- Part of the AI club team.
+
+EDUCATION
+Jaypee Institute of Information Technology | 2024 - 2028 (ongoing)
+B.Tech, Computer Science
+Senior Secondary School | 2008 - 2023
+Class XII | I am sorry can't reveal the name. My worst experiences of life.
+
+PROJECTS
+KIWI - Git-inspired Version Control System
+Java | SHA-1 | CLI
+- Made a Git clone in Java.
+BudgetPe - AI Personal Finance Platform
+JavaScript | React | Node.js | MongoDB
+- Made a budget app.
+Naughty Pikachu - Real-time Chat
+JavaScript | WebSocket | Node.js | HTML | CSS
+- Made a chat app.
+Jolly Joysticks - Cross-platform AI Desktop Client
+Python | PyQt | AI APIs
+- Made a desktop app for AI.
+Laser Communication IoT
+C++ | Arduino | IoT | Embedded Systems
+- Did a laser project with Arduino.
+Time Complexity Beauty
+Python | LaTeX | Algorithms
+- Research project about time complexity.
+
+TECHNICAL SKILLS
+Programming Languages: C++, Python, Java, JavaScript, TypeScript, SQL
+Frontend: React, Next.js, TypeScript, HTML5, CSS3, Tailwind CSS
+Backend: Node.js, Express.js, FastAPI, REST APIs
+Databases: MySQL, MongoDB, Firebase
+Cybersecurity: OWASP, Burp Suite, Wireshark, JWT, OAuth, Client-side Security Testing
+DevOps & Tools: Docker, Docker Compose, GitHub Actions, Nginx, Linux, Git
+Cloud & Deployment: AWS, Render, Railway, Vercel
+Machine Learning: PyTorch, OpenCV, NumPy, Pandas
+Tools & Design: Figma, Canva, Postman, VS Code, Three.js

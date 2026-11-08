@@ -1,0 +1,104 @@
+wrote 01_resume_dataset_analysis.ipynb
+wrote 02_resume_classification.ipynb
+wrote 03_nlp_skill_extraction.ipynb
+wrote 04_resume_job_similarity.ipynb
+wrote 05_ats_scoring_engine.ipynb
+wrote 06_model_comparison_and_export.ipynb
+executing 01_resume_dataset_analysis.ipynb
+[NbConvertApp] Converting notebook C:\Users\Aryan Sharma\Aryan\project\AI Resume\ml\notebooks\01_resume_dataset_analysis.ipynb to notebook
+[NbConvertApp] Writing 339456 bytes to C:\Users\Aryan Sharma\Aryan\project\AI Resume\ml\notebooks\01_resume_dataset_analysis.ipynb
+executing 02_resume_classification.ipynb
+[NbConvertApp] Converting notebook C:\Users\Aryan Sharma\Aryan\project\AI Resume\ml\notebooks\02_resume_classification.ipynb to notebook
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_20408_f372a55a5a004d6bb7772e3cb178fc61_15dea2276dd740db90816bb5be65fb87'
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_20408_f0abbcc92a8c4029961a3700a25b6d27_3a07b8c7353f40ec99df0f6248eed495'
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_20408_9cd7dbda14f244b48fb1f7436122105c_024812fde50d480082aa52fb4f8862fc'
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_20408_87f7d415b36344f09c0e34cad6f81409_435f7db1f9354558a83dd2c89d017f3e'
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_20408_611efd46a23143ce99d4a4f46fedc78a_d4f660315cc447138b5211b68db651d3'
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_20408_8fc1c009725c49c0ab22863c546f3e8b_50fde1adc8644340bf2613d19a8ed9b7'
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_20408_384527ceba5f402695d5f9ebb750f4ba_bd389fd968eb41eb930e7513c656fe39'
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_20408_e5858f2c6e3b4a16879d437ad82486bb_5dd0ca137e8747aa80c9d52c01f14226'
+[NbConvertApp] Writing 257776 bytes to C:\Users\Aryan Sharma\Aryan\project\AI Resume\ml\notebooks\02_resume_classification.ipynb
+executing 03_nlp_skill_extraction.ipynb
+[NbConvertApp] Converting notebook C:\Users\Aryan Sharma\Aryan\project\AI Resume\ml\notebooks\03_nlp_skill_extraction.ipynb to notebook
+[NbConvertApp] Writing 130228 bytes to C:\Users\Aryan Sharma\Aryan\project\AI Resume\ml\notebooks\03_nlp_skill_extraction.ipynb
+executing 04_resume_job_similarity.ipynb
+[NbConvertApp] Converting notebook C:\Users\Aryan Sharma\Aryan\project\AI Resume\ml\notebooks\04_resume_job_similarity.ipynb to notebook
+[NbConvertApp] Writing 188401 bytes to C:\Users\Aryan Sharma\Aryan\project\AI Resume\ml\notebooks\04_resume_job_similarity.ipynb
+executing 05_ats_scoring_engine.ipynb
+[NbConvertApp] Converting notebook C:\Users\Aryan Sharma\Aryan\project\AI Resume\ml\notebooks\05_ats_scoring_engine.ipynb to notebook
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_6804_e762eb312c9d45a29c391415b6954597_7bdbbd95f8144f209692602153c47579'
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_6804_3b0a2a39a4424c6394b5dc445f7d9dca_4c2859653c7e4ca8b57e77095c6e84a0'
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_6804_e762eb312c9d45a29c391415b6954597_6651512c0aac4937a14ba2e65928d89c'
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_6804_02329b2a4c0040418c76ce111fdbc76c_1e9cf3b8a0b54a5c98a096f03cd6a0a9'
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_6804_e762eb312c9d45a29c391415b6954597_05feb7491fee4e47bc5d23b681912753'
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_6804_fe6c31d2909d470bbc6598c06e443a70_6c36290f1a4c439ba6f29f025467311f'
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_6804_e762eb312c9d45a29c391415b6954597_9a1aaaa828dc4e0cab404cf3c249afed'
+Traceback (most recent call last):
+  File "C:\Users\Aryan Sharma\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 319, in main
+    del registry[rtype][name]
+        ~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\ARYANS~1\\AppData\\Local\\Temp\\joblib_memmapping_folder_6804_e762eb312c9d45a29c391415b6954597_283488cf90c043278d4d3e29998e129d'
+[NbConvertApp] Writing 274080 bytes to C:\Users\Aryan Sharma\Aryan\project\AI Resume\ml\notebooks\05_ats_scoring_engine.ipynb
+executing 06_model_comparison_and_export.ipynb
+[NbConvertApp] Converting notebook C:\Users\Aryan Sharma\Aryan\project\AI Resume\ml\notebooks\06_model_comparison_and_export.ipynb to notebook
+[NbConvertApp] Writing 138088 bytes to C:\Users\Aryan Sharma\Aryan\project\AI Resume\ml\notebooks\06_model_comparison_and_export.ipynb

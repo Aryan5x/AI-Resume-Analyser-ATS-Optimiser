@@ -1,0 +1,22 @@
+{
+  "description": "Central feature-access configuration. Change limits here without touching application code. Values: true/false (access), an integer (monthly quota or item cap), or null (unlimited).",
+  "features": {
+    "resume_upload":               {"label": "Resume upload & parsing",            "free": true,  "pro": true},
+    "basic_ats_score":             {"label": "Estimated ATS score",                "free": true,  "pro": true},
+    "keyword_matching":            {"label": "Keyword & skill matching",            "free": true,  "pro": true},
+    "basic_suggestions":           {"label": "Resume improvement suggestions",      "free": true,  "pro": true},
+    "analyses_per_month":          {"label": "Analyses per month",                  "free": 15,    "pro": null, "kind": "quota"},
+    "history_visible":             {"label": "Analysis history kept visible",       "free": 5,     "pro": null, "kind": "cap"},
+    "advanced_semantic":           {"label": "Advanced semantic analysis (requirement-by-requirement evidence, ML fit prediction)", "free": false, "pro": true},
+    "ai_rewrites_per_month":       {"label": "AI bullet rewrites per month",        "free": 5,     "pro": null, "kind": "quota"},
+    "resume_versions":             {"label": "Saved resume versions",               "free": 2,     "pro": null, "kind": "cap"},
+    "applications_tracked":        {"label": "Applications tracked",                "free": 25,    "pro": null, "kind": "cap"},
+    "company_optimization":        {"label": "Company-specific optimization",       "free": false, "pro": true},
+    "project_recommendations":     {"label": "Personalized project recommendations","free": false, "pro": true},
+    "career_gap_analysis":         {"label": "Career gap analysis",                 "free": false, "pro": true},
+    "skill_roadmap":               {"label": "Build My Profile roadmap",            "free": false, "pro": true},
+    "advanced_resume_editing":     {"label": "AI resume editing & tailoring",       "free": false, "pro": true},
+    "advanced_analytics":          {"label": "Advanced analytics",                  "free": false, "pro": true},
+    "docx_export":                 {"label": "DOCX export",                         "free": true,  "pro": true}
+  }
+}

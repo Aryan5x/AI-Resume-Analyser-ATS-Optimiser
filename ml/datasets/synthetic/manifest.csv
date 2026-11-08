@@ -1,0 +1,31 @@
+id,profile,variant,target_role,target_title,expected_tier,degraded,n_chars,synthetic
+A_baseline,A,baseline,,,2,False,2934,True
+A_improved,A,improved,,,2,False,2947,True
+A_tailored_backend_engineer,A,tailored,backend_engineer,Backend Software Engineer,3,False,2672,True
+A_tailored_ml_engineer,A,tailored,ml_engineer,Machine Learning / Applied AI Engineer,3,False,2977,True
+A_tailored_security_engineer,A,tailored,security_engineer,"Software Engineer, Security & Networking",3,False,2686,True
+A_weak_verbs,A,weak_verbs,,,1,True,1930,True
+A_no_skills,A,no_skills,,,1,True,2696,True
+A_keyword_stuffed,A,keyword_stuffed,,,1,True,3640,True
+A_unstructured,A,unstructured,,,0,True,2600,True
+A_sparse,A,sparse,,,0,True,590,True
+B_baseline,B,baseline,,,2,False,3527,True
+B_improved,B,improved,,,2,False,3692,True
+B_tailored_frontend_engineer,B,tailored,frontend_engineer,Frontend Engineer,3,False,3318,True
+B_tailored_security_analyst,B,tailored,security_analyst,Application Security Analyst,3,False,3694,True
+B_tailored_fullstack_developer,B,tailored,fullstack_developer,Full-Stack Developer,3,False,3487,True
+B_weak_verbs,B,weak_verbs,,,1,True,2041,True
+B_no_skills,B,no_skills,,,1,True,3140,True
+B_keyword_stuffed,B,keyword_stuffed,,,1,True,4441,True
+B_unstructured,B,unstructured,,,0,True,3306,True
+B_sparse,B,sparse,,,0,True,513,True
+C_baseline,C,baseline,,,2,False,2941,True
+C_improved,C,improved,,,2,False,3026,True
+C_tailored_ml_cv_engineer,C,tailored,ml_cv_engineer,Machine Learning / Computer Vision Engineer,3,False,3053,True
+C_tailored_backend_java_engineer,C,tailored,backend_java_engineer,Backend Software Engineer (Java),3,False,3034,True
+C_tailored_android_developer,C,tailored,android_developer,Android Developer,3,False,3000,True
+C_weak_verbs,C,weak_verbs,,,1,True,1655,True
+C_no_skills,C,no_skills,,,1,True,2745,True
+C_keyword_stuffed,C,keyword_stuffed,,,1,True,3751,True
+C_unstructured,C,unstructured,,,0,True,2487,True
+C_sparse,C,sparse,,,0,True,618,True

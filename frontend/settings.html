@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("resumeiq.theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile & Billing · ResumeIQ</title>
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js" defer></script>
+  <script type="module" src="/assets/js/pages/settings.js"></script>
+</head>
+<body data-barba="wrapper">
+<main class="content" data-barba="container" data-barba-namespace="settings" data-module="/assets/js/pages/settings.js">
+  <div class="page-head"><div><h1>Profile & billing</h1><p>Your account, subscription, payments and privacy controls.</p></div></div>
+  <div class="grid g2">
+    <div class="stack">
+      <div class="card"><h3>Profile</h3>
+        <div class="field"><label>Full name</label><input id="pName" type="text" maxlength="120"></div>
+        <div class="field"><label>E-mail</label><input id="pEmail" type="email" disabled></div>
+        <div class="grid g2"><div class="field"><label>Target role</label><input id="pRole" type="text" maxlength="120"></div>
+        <div class="field"><label>Target company</label><input id="pCompany" type="text" maxlength="120"></div></div>
+        <div class="field"><label>Experience level</label><select id="pLevel"><option value="">Not set</option><option value="student">Student</option><option value="entry">Entry level (0-2 yrs)</option><option value="mid">Mid level (3-5 yrs)</option><option value="senior">Senior (6+ yrs)</option></select></div>
+        <button class="btn" id="saveProfile">Save profile</button></div>
+      <div class="card"><h3>Change password</h3>
+        <div class="field"><label>Current password</label><input id="pwOld" type="password" autocomplete="current-password"></div>
+        <div class="field"><label>New password</label><input id="pwNew" type="password" autocomplete="new-password"><div class="hint">At least 8 characters.</div></div>
+        <button class="btn secondary" id="savePw">Update password</button></div>
+      <div class="card danger-zone"><h3>Delete account</h3><p class="small text-2">Permanently deletes your account, uploaded resume files, versions, analyses and applications. This cannot be undone.</p>
+        <button class="btn danger" id="delAcct">Delete my account</button></div>
+    </div>
+    <div class="stack">
+      <div class="card" id="subCard"></div>
+      <div class="card"><h3>Plan usage</h3><div id="usage"></div></div>
+      <div class="card"><h3>Payment history</h3><div id="payments"></div></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

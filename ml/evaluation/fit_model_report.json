@@ -1,0 +1,206 @@
+{
+  "task": "fit_classification",
+  "created_at": "2026-11-07T19:32:47+00:00",
+  "labels": [
+    "No Fit",
+    "Potential Fit",
+    "Good Fit"
+  ],
+  "features": [
+    "sim_tfidf",
+    "sim_word2vec",
+    "sim_sbert",
+    "semantic",
+    "required_coverage",
+    "preferred_coverage",
+    "skill_jaccard",
+    "keyword_coverage",
+    "experience_score",
+    "experience_semantic",
+    "years_ratio",
+    "education_score",
+    "structure_score",
+    "n_required",
+    "n_resume_skills",
+    "log_resume_words"
+  ],
+  "split_sizes": {
+    "train": 4926,
+    "val": 1315,
+    "test": 1759
+  },
+  "comparison": [
+    {
+      "model": "Logistic Regression",
+      "best_params": {
+        "clf__C": 0.1
+      },
+      "cv_f1_macro": 0.42977692160969055,
+      "val_accuracy": 0.4768060836501901,
+      "val_precision_macro": 0.4356169770076435,
+      "val_recall_macro": 0.44107109266703565,
+      "val_f1_macro": 0.43520900450068173,
+      "val_spearman_expected": 0.2585283004111177,
+      "test_accuracy": 0.4707220011370097,
+      "test_precision_macro": 0.43645742341577787,
+      "test_recall_macro": 0.43825824571087063,
+      "test_f1_macro": 0.43548816128191853,
+      "test_spearman_expected": 0.2682657162999934,
+      "train_seconds": 30.01377511024475
+    },
+    {
+      "model": "Gradient Boosting",
+      "best_params": {
+        "clf__learning_rate": 0.05,
+        "clf__max_depth": 3,
+        "clf__max_iter": 200
+      },
+      "cv_f1_macro": 0.4233551359392801,
+      "val_accuracy": 0.47300380228136885,
+      "val_precision_macro": 0.4366652706035646,
+      "val_recall_macro": 0.43246721311623393,
+      "val_f1_macro": 0.4250721620997176,
+      "val_spearman_expected": 0.307558028708858,
+      "test_accuracy": 0.5275724843661171,
+      "test_precision_macro": 0.5016845785357488,
+      "test_recall_macro": 0.5047541707401684,
+      "test_f1_macro": 0.5008276003433388,
+      "test_spearman_expected": 0.4288015590627977,
+      "train_seconds": 8.140921592712402
+    },
+    {
+      "model": "Random Forest",
+      "best_params": {
+        "clf__max_depth": 6,
+        "clf__min_samples_leaf": 1
+      },
+      "cv_f1_macro": 0.41444192887981146,
+      "val_accuracy": 0.47224334600760454,
+      "val_precision_macro": 0.4243914885384481,
+      "val_recall_macro": 0.4205863453085352,
+      "val_f1_macro": 0.4198023305907133,
+      "val_spearman_expected": 0.32314678042731887,
+      "test_accuracy": 0.5326890278567368,
+      "test_precision_macro": 0.4997807030314115,
+      "test_recall_macro": 0.5002331748368752,
+      "test_f1_macro": 0.48791670256311703,
+      "test_spearman_expected": 0.3926431938232737,
+      "train_seconds": 49.19408845901489
+    },
+    {
+      "model": "XGBoost",
+      "best_params": {
+        "clf__learning_rate": 0.05,
+        "clf__max_depth": 3
+      },
+      "cv_f1_macro": 0.42126283304409373,
+      "val_accuracy": 0.46083650190114067,
+      "val_precision_macro": 0.4236766274794373,
+      "val_recall_macro": 0.4192125984346742,
+      "val_f1_macro": 0.4102532594703296,
+      "val_spearman_expected": 0.3102004246927478,
+      "test_accuracy": 0.5315520181921546,
+      "test_precision_macro": 0.5068317423085911,
+      "test_recall_macro": 0.5128754712022229,
+      "test_f1_macro": 0.5071967480491927,
+      "test_spearman_expected": 0.41968679596739056,
+      "train_seconds": 7.437962770462036
+    }
+  ],
+  "baselines": {
+    "majority_class_val_f1": 0.22964440013293452,
+    "majority_class_test_f1": 0.21839959225280325
+  },
+  "selected_model": "Logistic Regression",
+  "final_test_metrics": {
+    "accuracy": 0.46389994314951677,
+    "precision_macro": 0.43700569138109846,
+    "recall_macro": 0.43867890835707896,
+    "f1_macro": 0.4354921751926626,
+    "spearman_expected": 0.2769607530690643
+  },
+  "confusion_matrix": [
+    [
+      468,
+      182,
+      207
+    ],
+    [
+      140,
+      147,
+      157
+    ],
+    [
+      140,
+      117,
+      201
+    ]
+  ],
+  "permutation_importance_val": [
+    {
+      "feature": "years_ratio",
+      "importance": 0.01808461492220218
+    },
+    {
+      "feature": "sim_sbert",
+      "importance": 0.017105101793219557
+    },
+    {
+      "feature": "experience_score",
+      "importance": 0.010090425735814156
+    },
+    {
+      "feature": "education_score",
+      "importance": 0.008351796144743096
+    },
+    {
+      "feature": "n_required",
+      "importance": 0.008162677669055785
+    },
+    {
+      "feature": "required_coverage",
+      "importance": 0.007895688932973544
+    },
+    {
+      "feature": "preferred_coverage",
+      "importance": 0.006884620104317951
+    },
+    {
+      "feature": "n_resume_skills",
+      "importance": 0.0042743288479967665
+    },
+    {
+      "feature": "semantic",
+      "importance": 0.0033839662167450936
+    },
+    {
+      "feature": "keyword_coverage",
+      "importance": 0.0029082226320561342
+    },
+    {
+      "feature": "log_resume_words",
+      "importance": 0.0020489718915280286
+    },
+    {
+      "feature": "structure_score",
+      "importance": 0.001053638824038916
+    },
+    {
+      "feature": "sim_tfidf",
+      "importance": 0.0007694344026262234
+    },
+    {
+      "feature": "skill_jaccard",
+      "importance": 0.00040256486197560727
+    },
+    {
+      "feature": "sim_word2vec",
+      "importance": -0.003219857147683569
+    },
+    {
+      "feature": "experience_semantic",
+      "importance": -0.008413002159203676
+    }
+  ],
+  "note": "Predicts the dataset's fit label from resume/JD features. It is not a hiring probability."
+}

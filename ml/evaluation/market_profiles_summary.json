@@ -1,0 +1,384 @@
+{
+  "sources": {
+    "postings": {
+      "name": "data_jobs (Luke Barousse)",
+      "license": "Apache-2.0",
+      "year": 2023,
+      "url": "https://huggingface.co/datasets/lukebarousse/data_jobs",
+      "n_postings": 668704,
+      "note": "Real job postings for data/software roles; skills were extracted by the dataset author."
+    },
+    "resumes": {
+      "name": "Resume Atlas",
+      "license": "MIT",
+      "url": "https://huggingface.co/datasets/ahmedheakl/resume-atlas",
+      "note": "Skills common in resumes of people in each category (not employer requirements)."
+    }
+  },
+  "roles": {
+    "Business Analyst": 36755,
+    "Cloud Engineer": 8969,
+    "Data Analyst": 159394,
+    "Data Engineer": 169362,
+    "Data Scientist": 145807,
+    "Machine Learning Engineer": 12171,
+    "Senior Data Analyst": 24870,
+    "Senior Data Engineer": 41632,
+    "Senior Data Scientist": 32076,
+    "Software Engineer": 37668
+  },
+  "companies": {
+    "Accenture": {
+      "n": 1624,
+      "roles": [
+        "Business Analyst",
+        "Cloud Engineer",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Machine Learning Engineer",
+        "Senior Data Analyst",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "Adobe": {
+      "n": 148,
+      "roles": [
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Senior Data Scientist"
+      ]
+    },
+    "Airbnb": {
+      "n": 89,
+      "roles": [
+        "Data Scientist",
+        "Senior Data Scientist"
+      ]
+    },
+    "Amazon": {
+      "n": 2147,
+      "roles": [
+        "Business Analyst",
+        "Cloud Engineer",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Machine Learning Engineer",
+        "Senior Data Analyst",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "Apple": {
+      "n": 934,
+      "roles": [
+        "Business Analyst",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Machine Learning Engineer",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "Atlassian": {
+      "n": 255,
+      "roles": [
+        "Data Engineer",
+        "Data Scientist",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "Capgemini": {
+      "n": 1890,
+      "roles": [
+        "Business Analyst",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Machine Learning Engineer",
+        "Senior Data Analyst",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "Cisco": {
+      "n": 429,
+      "roles": [
+        "Business Analyst",
+        "Cloud Engineer",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Machine Learning Engineer",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "Deloitte": {
+      "n": 1800,
+      "roles": [
+        "Business Analyst",
+        "Cloud Engineer",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Senior Data Analyst",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "Flipkart": {
+      "n": 17,
+      "roles": []
+    },
+    "Goldman Sachs": {
+      "n": 77,
+      "roles": [
+        "Data Analyst",
+        "Data Engineer"
+      ]
+    },
+    "Google": {
+      "n": 488,
+      "roles": [
+        "Business Analyst",
+        "Cloud Engineer",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "IBM": {
+      "n": 1452,
+      "roles": [
+        "Business Analyst",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Machine Learning Engineer",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "Infosys": {
+      "n": 343,
+      "roles": [
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Senior Data Engineer",
+        "Software Engineer"
+      ]
+    },
+    "Intel": {
+      "n": 498,
+      "roles": [
+        "Business Analyst",
+        "Cloud Engineer",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "JPMorgan Chase": {
+      "n": 1281,
+      "roles": [
+        "Business Analyst",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Machine Learning Engineer",
+        "Senior Data Analyst",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "LinkedIn": {
+      "n": 48,
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "Meta": {
+      "n": 864,
+      "roles": [
+        "Business Analyst",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Machine Learning Engineer",
+        "Software Engineer"
+      ]
+    },
+    "Microsoft": {
+      "n": 506,
+      "roles": [
+        "Cloud Engineer",
+        "Data Engineer",
+        "Data Scientist",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "NVIDIA": {
+      "n": 230,
+      "roles": [
+        "Data Scientist",
+        "Machine Learning Engineer",
+        "Senior Data Engineer",
+        "Software Engineer"
+      ]
+    },
+    "Netflix": {
+      "n": 118,
+      "roles": [
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist"
+      ]
+    },
+    "Oracle": {
+      "n": 667,
+      "roles": [
+        "Business Analyst",
+        "Cloud Engineer",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Machine Learning Engineer",
+        "Senior Data Analyst",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "PayPal": {
+      "n": 361,
+      "roles": [
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Machine Learning Engineer",
+        "Senior Data Scientist"
+      ]
+    },
+    "Qualcomm": {
+      "n": 100,
+      "roles": [
+        "Data Engineer",
+        "Machine Learning Engineer",
+        "Software Engineer"
+      ]
+    },
+    "Salesforce": {
+      "n": 360,
+      "roles": [
+        "Business Analyst",
+        "Cloud Engineer",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Senior Data Analyst",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "Samsung": {
+      "n": 203,
+      "roles": [
+        "Business Analyst",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Machine Learning Engineer"
+      ]
+    },
+    "Spotify": {
+      "n": 195,
+      "roles": [
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Senior Data Engineer",
+        "Senior Data Scientist"
+      ]
+    },
+    "Tata Consultancy Services": {
+      "n": 1019,
+      "roles": [
+        "Business Analyst",
+        "Cloud Engineer",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Senior Data Engineer",
+        "Software Engineer"
+      ]
+    },
+    "Uber": {
+      "n": 263,
+      "roles": [
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Senior Data Analyst",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "Visa": {
+      "n": 837,
+      "roles": [
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "Walmart": {
+      "n": 2019,
+      "roles": [
+        "Business Analyst",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Senior Data Analyst",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Software Engineer"
+      ]
+    },
+    "Wipro": {
+      "n": 477,
+      "roles": [
+        "Business Analyst",
+        "Data Analyst",
+        "Data Engineer",
+        "Data Scientist",
+        "Senior Data Engineer",
+        "Software Engineer"
+      ]
+    }
+  }
+}

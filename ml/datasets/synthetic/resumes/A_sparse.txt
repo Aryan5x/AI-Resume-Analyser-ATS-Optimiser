@@ -1,0 +1,12 @@
+Aarav Kapoor
+B.Tech, Mathematics & Computing | Software Engineering & Applied AI
+Noida, India | aarav.kapoor@example.com | +91 90000 00001 | github.com/example-a | linkedin.com/in/example-a
+
+SUMMARY
+Mathematics and Computing undergraduate who builds end-to-end systems: secure networked applications in Java, data-driven backends in Python with FastAPI and PostgreSQL, and local AI tools that adapt to the hardware they run on.
+
+EDUCATION
+Jaypee Institute of Information Technology | 2025 - 2029 (expected)
+B.Tech, Mathematics and Computing
+Paramount International School, Dwarka
+Class XII
