@@ -6,7 +6,7 @@ fabrication guard, tracks applications, and offers a paid **Pro** AI career assi
 
 | Layer | Technology |
 |---|---|
-| Frontend | **HTML5, CSS3, vanilla JavaScript** (ES modules, no frameworks): modern design system with light/dark themes, dependency-free SVG charts |
+| Frontend | **React 19 + Motion** (Vite, React Router): page-transition curtains, an interactive particle orb, scroll-linked reveals, light/dark themes, dependency-free SVG charts |
 | Backend | **Python, FastAPI**, Pydantic |
 | Auth | **Supabase Auth** (sign-up confirmation and password-reset e-mails; JWT verified server-side via JWKS), built-in bcrypt + JWT fallback |
 | Database | **PostgreSQL (Supabase)** via SQLAlchemy 2 + psycopg 3 + Alembic; **PL/pgSQL functions, a procedure, triggers, views** and an optional pg_cron job in `database/postgres/` (MySQL variant in `database/mysql/`) |
@@ -68,7 +68,7 @@ Models are never trained at request time.
 
 ## 4. Setup (Windows, macOS or Linux)
 
-Prerequisites: Python 3.11, a Supabase project (or any PostgreSQL 14+), Node.js (optional, only for JS syntax tests).
+Prerequisites: Python 3.11, Node.js 20.19+ (builds the React frontend), a Supabase project (or any PostgreSQL 14+).
 
 ```bash
 python -m venv .venv
@@ -112,12 +112,21 @@ python ml/scripts/generate_resume_variants.py   # (optional) rebuilds the synthe
 ### 4.3 Run
 
 ```bash
-cd backend
-uvicorn app.main:app --reload --port 8000
+python backend/scripts/run_dev.py            # builds frontend/ if needed, then starts the API on :8000
+python backend/scripts/run_dev.py --sqlite   # offline demo: SQLite + built-in login, never touches Supabase
 ```
 
-Open **http://localhost:8000** (frontend) and **http://localhost:8000/docs** (API docs). The backend serves the static
-frontend, so no separate web server is needed.
+Open **http://localhost:8000** (app) and **http://localhost:8000/docs** (API docs). The backend serves the built React
+app from `frontend/dist`, so no separate web server is needed. To build it by hand: `cd frontend && npm ci && npm run build`.
+
+For live frontend editing run `npm run dev` in `frontend/` and open **http://localhost:5173**; Vite forwards `/api`
+to the backend on :8000.
+
+**Motion in the UI.** Page changes inside the app use a curtain that wipes across the content area with a bowed edge and
+names the page you're going to; signing in and out uses a staggered full-screen wipe. The landing page has a particle
+orb that gathers as you scroll while the statement next to it reveals word by word, and the same orb spins while an
+analysis runs. A **Create** button in the top bar expands into a grid of actions. Everything respects
+`prefers-reduced-motion`; add `?nomotion` to any URL to skip animations (useful for screenshots).
 
 ### 4.4 Generative AI (optional)
 
@@ -160,8 +169,8 @@ python -m pytest tests -q
 `test_nlp.py` (parsing incl. corrupt/scanned files, preprocessing, skills, resume/JD parsing), `test_ml.py` (artifact
 loading and hash refusal, classification, similarity ordering, fit, ATS range/ranking/re-normalisation, fabrication
 guard), `test_api.py` (auth, isolation, analysis, optimizer, versions, tracker, payments incl. forged signatures,
-idempotency, webhooks, refunds, Pro gating and workflows, DB constraints), `test_frontend.py` (every page served, JS
-syntax, every API call in the JS exists in the backend), `test_supabase_auth.py` (token verification incl. forged / expired /
+idempotency, webhooks, refunds, Pro gating and workflows, DB constraints), `test_frontend.py` (the SPA is served for client
+routes, /api 404s stay JSON, every API call in the React code exists in the backend, the production build succeeds), `test_supabase_auth.py` (token verification incl. forged / expired /
 wrong-issuer tokens, user provisioning, session revocation), `test_postgres_routines.py` (PL/pgSQL functions, triggers, views
 and RLS on a real PostgreSQL: `pgserver` or `POSTGRES_TEST_URL`), `test_mysql_routines.py` (MySQL variant; skipped unless configured).
 Run the whole API suite on PostgreSQL with `TEST_DATABASE_URL=postgresql+psycopg://.../empty_db python -m pytest tests`.
@@ -173,7 +182,8 @@ backend/app/        api/ (routes) · core/ (config, security, plans.json) · dat
                     models/ (ORM) · schemas/ · services/ (analysis, rewriter, pro, payments, llm, export)
                     ml/ (registry, similarity, features, ats, predict) · nlp/ (parsers, skills, taxonomy) · data/
 backend/migrations/ Alembic (0001 tables, 0002 PL/pgSQL or MySQL stored programs + RLS)
-frontend/           *.html pages · assets/css/app.css · assets/js/{api,ui,charts,checkout}.js · assets/js/pages/*.js
+frontend/           React app (Vite): src/pages/* · src/components/ (Curtains, ParticleOrb, ScrollWordReveal, CreateMenu,
+                    Shell, Charts) · src/lib/ (api, auth, session, ui-store, checkout) · src/styles/ · dist/ (build, git-ignored)
 database/postgres/  schema (RLS) · PL/pgSQL routines · seed · pg_cron · examples   database/mysql/  MySQL variant
 ml/                 datasets/ · notebooks/ · training/ · scripts/ · evaluation/ (reports, figures)
 models/             exported artifacts + model_metadata.json

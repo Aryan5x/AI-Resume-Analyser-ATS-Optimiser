@@ -1,0 +1,8 @@
+frontend/node_modules
+frontend/dist
+**/__pycache__
+.venv
+ml/datasets/raw
+ml/datasets/processed
+ml/datasets/private
+uploads/*

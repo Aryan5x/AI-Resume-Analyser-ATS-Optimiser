@@ -13,7 +13,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import inspect
 
@@ -104,6 +104,21 @@ def models_status():
     return st
 
 
-FRONTEND = ROOT / "frontend"
-if FRONTEND.exists():
-    app.mount("/", StaticFiles(directory=FRONTEND, html=True), name="frontend")
+# React single-page app (frontend/, built with `npm run build` into frontend/dist).
+# Hashed assets are served from /assets; every other non-API path returns index.html so client-side
+# routes such as /dashboard or /analysis/12 work on refresh and from bookmarks.
+FRONTEND_DIST = ROOT / "frontend" / "dist"
+if (FRONTEND_DIST / "index.html").exists():
+    if (FRONTEND_DIST / "assets").exists():
+        app.mount("/assets", StaticFiles(directory=FRONTEND_DIST / "assets"), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def spa(full_path: str):
+        if full_path == "api" or full_path.startswith("api/"):
+            return JSONResponse({"detail": "Not Found"}, status_code=404)
+        candidate = (FRONTEND_DIST / full_path).resolve()
+        if full_path and candidate.is_file() and FRONTEND_DIST.resolve() in candidate.parents:
+            return FileResponse(candidate)  # favicon, robots.txt and other files from frontend/public
+        return FileResponse(FRONTEND_DIST / "index.html", headers={"Cache-Control": "no-cache"})
+else:
+    log.warning("frontend/dist not found: run `npm install && npm run build` in frontend/ to serve the web app")
