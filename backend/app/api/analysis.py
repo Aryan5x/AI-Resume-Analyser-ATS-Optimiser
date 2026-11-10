@@ -2,12 +2,12 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import current_user
 from app.database.session import get_db
-from app.models import JobDescription, ResumeVersion, User
+from app.models import JobDescription, ResumeAnalysis, ResumeVersion, User
 from app.schemas import AnalysisSummary, AnalyzeIn, JDIn
 from app.services import analysis_service as svc
 from app.services import resume_service as rs
@@ -41,6 +41,17 @@ def get_job(job_id: int, user: User = Depends(current_user), db: Session = Depen
     if j is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Job description not found.")
     return {"id": j.id, "title": j.title, "company": j.company, "text": j.text, "parsed": j.parsed, "created_at": j.created_at}
+
+
+@router.delete("/api/jobs/{job_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_job(job_id: int, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    j = db.scalar(select(JobDescription).where(JobDescription.id == job_id, JobDescription.user_id == user.id))
+    if j is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Job description not found.")
+    db.execute(delete(ResumeAnalysis).where(ResumeAnalysis.job_description_id == job_id))
+    db.delete(j)
+    db.commit()
+    return None
 
 
 @router.post("/api/analysis/analyze", status_code=status.HTTP_201_CREATED)

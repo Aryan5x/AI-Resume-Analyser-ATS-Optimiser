@@ -5,7 +5,7 @@ import Icon from "../components/Icon.jsx";
 import { Button, EASE_OUT, EmptyState, PageHead, Rise } from "../components/UI.jsx";
 import { api } from "../lib/api.js";
 import { fmtDate } from "../lib/format.js";
-import { handleError, toast } from "../lib/ui-store.jsx";
+import { confirmDialog, handleError, toast } from "../lib/ui-store.jsx";
 
 function SkillChips({ list, cls }) {
   if (!list.length) return <span className="small muted">None detected</span>;
@@ -75,6 +75,17 @@ export default function Jobs() {
     } catch (e) { handleError(e); }
   }
 
+  async function deleteJob(e, id, title) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!await confirmDialog("Delete saved job?", `Are you sure you want to delete "${title || "Untitled"}"?`, "Delete", true)) return;
+    try {
+      await api.del(`/api/jobs/${id}`);
+      toast("Job deleted", "success");
+      loadSaved();
+    } catch (err) { handleError(err); }
+  }
+
   const set = k => e => setF(x => ({ ...x, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value }));
 
   return (
@@ -89,7 +100,23 @@ export default function Jobs() {
             <label className="row small" style={{ margin: 0, fontWeight: 500 }}><input type="checkbox" checked={f.save} onChange={set("save")} /> Save to my jobs</label></div>
           <hr /><h4>Saved jobs</h4>
           <div className="small">{saved === null ? <span className="muted">Loading…</span> : saved.length ? saved.map(j => (
-            <div key={j.id} className="row between" style={{ padding: "6px 0" }}><a href="#" onClick={e => { e.preventDefault(); open(j.id); }}>{j.title || "Untitled"}{j.company ? ` · ${j.company}` : ""}</a><span className="muted">{fmtDate(j.created_at)}</span></div>
+            <div key={j.id} className="row between" style={{ padding: "6px 0" }}>
+              <a href="#" onClick={e => { e.preventDefault(); open(j.id); }} style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", marginRight: 8 }}>
+                {j.title || "Untitled"}{j.company ? ` · ${j.company}` : ""}
+              </a>
+              <div className="row" style={{ gap: 6, flex: "none" }}>
+                <span className="muted">{fmtDate(j.created_at)}</span>
+                <button
+                  className="btn sm ghost"
+                  style={{ width: 24, height: 24, padding: 0 }}
+                  title="Delete job"
+                  aria-label="Delete job"
+                  onClick={e => deleteJob(e, j.id, j.title)}
+                >
+                  <Icon name="trash" />
+                </button>
+              </div>
+            </div>
           )) : <span className="muted">No saved jobs yet.</span>}</div>
         </Rise>
         <div>

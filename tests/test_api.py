@@ -68,6 +68,10 @@ def test_job_analyzer_endpoint(client, user):
     r = client.post("/api/jobs/analyze?save=true", headers=user, json={"text": JD_BACKEND, "company": "Acme"}).json()
     assert r["id"] and "Python" in [s["name"] for s in r["parsed"]["required_skills"]]
     assert len(client.get("/api/jobs", headers=user).json()) == 1
+    jid = r["id"]
+    assert client.delete(f"/api/jobs/{jid}", headers=user).status_code == 204
+    assert len(client.get("/api/jobs", headers=user).json()) == 0
+    assert client.delete(f"/api/jobs/{jid}", headers=user).status_code == 404
 
 
 # ------------------------------------------------------------------ optimizer + versions

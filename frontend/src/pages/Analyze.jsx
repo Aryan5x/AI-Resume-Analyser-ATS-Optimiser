@@ -70,9 +70,15 @@ export default function Analyze() {
     if (words(jd) < 15) return toast("Paste a fuller job description (at least ~15 words).", "error");
     setRunning(true);
     try {
-      const res = await api.post("/api/analysis/analyze", {
+      const apiPromise = api.post("/api/analysis/analyze", {
         resume_id: +f.resume, version_id: f.version ? +f.version : null, job_description: jd,
         job_title: f.jobTitle.trim() || null, company: f.company.trim() || null });
+
+      // Step 0: 0ms, Step 1: 1300ms, Step 2 (3rd step): arrives at 2600ms.
+      // When the 3rd step arrives, add a delay so the user can see the rotating globe before navigating:
+      const minDelay = new Promise(resolve => setTimeout(resolve, 4800));
+
+      const [res] = await Promise.all([apiPromise, minDelay]);
       await go(`/analysis/${res.id}`, { label: "Your analysis" });
     } catch (err) { handleError(err); setRunning(false); }
   }
