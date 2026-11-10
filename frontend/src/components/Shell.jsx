@@ -1,6 +1,6 @@
-// The signed-in layout: sidebar (active pill slides between items), top bar (Create menu, plan, theme, user)
+// The signed-in layout: top bar navigation (active pill slides between items),
 // and the page area. Page changes inside it use the clip curtain; signing out uses the stagger curtain.
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router";
 import { fmtDate } from "../lib/format.js";
@@ -49,40 +49,67 @@ export default function Shell({ children }) {
 
   return (
     <div className="shell">
-      <aside className={`sidebar ${open ? "open" : ""}`} id="sidebar">
-        <Brand to="/dashboard" />
-        <nav className="nav">
-          {NAV.map((n, i) => n.section ? <div key={i} className="nav-section">{n.section}</div> : (
+      <header className="topbar">
+        <div className="topbar-left">
+          <Brand to="/dashboard" />
+          <button className="menu-btn" onClick={() => setOpen(o => !o)} aria-label="Menu">
+            <Icon name={open ? "x" : "menu"} />
+          </button>
+        </div>
+
+        <nav className="nav top-nav-links">
+          {NAV.filter(n => !n.section).map(n => (
             <TLink key={n.to} to={n.to} className={isActive(n, loc.pathname) ? "active" : ""}>
-              {isActive(n, loc.pathname) && <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", bounce: 0.15, duration: 0.45 }} />}
+              {isActive(n, loc.pathname) && (
+                <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", bounce: 0.15, duration: 0.45 }} />
+              )}
               <Icon name={n.icon} /><span>{n.label}</span>{n.pro && <span className="pro-tag">Pro</span>}
             </TLink>
           ))}
         </nav>
-        {sub && (sub.tier === "pro"
-          ? <div className="plan-card"><b>{sub.plan_name || "Pro"}</b>{sub.status === "cancelled" ? "Ends" : "Active until"} <span className="mono">{fmtDate(sub.current_period_end)}</span></div>
-          : <div className="upgrade-card"><b>Pro plan</b>Project ideas for your skill gaps, company-specific edits and a learning roadmap
-              <TLink className="btn secondary sm block mt" to="/pricing">See Pro</TLink></div>)}
-        <div className="sidebar-foot"><a href="/" className="btn ghost sm block" onClick={signOutFlow}><Icon name="logout" /> Sign out</a></div>
-      </aside>
-      {open && <div className="scrim" onClick={() => setOpen(false)} />}
-      <div className="main">
-        <header className="topbar">
-          <button className="menu-btn" onClick={() => setOpen(o => !o)} aria-label="Menu"><Icon name="menu" /></button>
-          <div className="title">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span key={meta.label} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>{meta.label}</motion.span>
-            </AnimatePresence>
-          </div>
-          <div className="spacer" />
+
+        <div className="topbar-right">
           <CreateMenu />
           {sub && (sub.tier === "pro"
             ? <span className="badge pro hide-xs">Pro plan{sub.status === "cancelled" ? ` · ends ${fmtDate(sub.current_period_end)}` : ""}</span>
             : <TLink to="/pricing" className="badge hide-xs">Free plan</TLink>)}
           <ThemeToggle />
-          <div className="user-chip"><div className="avatar">{initials(user)}</div>
-            <div className="who"><b>{user?.full_name || user?.email?.split("@")[0]}</b><span>{user?.email}</span></div></div>
-        </header>
+          <div className="user-chip">
+            <div className="avatar">{initials(user)}</div>
+            <div className="who hide-xs">
+              <b>{user?.full_name || user?.email?.split("@")[0]}</b>
+              <span>{user?.email}</span>
+            </div>
+          </div>
+          <a href="/" className="btn ghost sm" onClick={signOutFlow} title="Sign out">
+            <Icon name="logout" /><span className="hide-xs">Sign out</span>
+          </a>
+        </div>
+      </header>
+
+      {open && (
+        <div className="mobile-drawer">
+          <nav className="nav">
+            {NAV.map((n, i) => n.section ? <div key={i} className="nav-section">{n.section}</div> : (
+              <TLink key={n.to} to={n.to} className={isActive(n, loc.pathname) ? "active" : ""} onClick={() => setOpen(false)}>
+                <Icon name={n.icon} /><span>{n.label}</span>{n.pro && <span className="pro-tag">Pro</span>}
+              </TLink>
+            ))}
+          </nav>
+          {sub && sub.tier !== "pro" && (
+            <div className="upgrade-card" style={{ margin: "12px 0" }}>
+              <b>Pro plan</b>Project ideas for your skill gaps, company-specific edits and a learning roadmap
+              <TLink className="btn secondary sm block mt" to="/pricing" onClick={() => setOpen(false)}>See Pro</TLink>
+            </div>
+          )}
+          <div className="mobile-drawer-foot">
+            <a href="/" className="btn ghost sm block" onClick={signOutFlow}><Icon name="logout" /> Sign out</a>
+          </div>
+        </div>
+      )}
+      {open && <div className="scrim" onClick={() => setOpen(false)} />}
+
+      <div className="main">
         <motion.main className="content" key={loc.pathname + loc.search}
           initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE_OUT }}>
           {children ?? <Outlet />}
