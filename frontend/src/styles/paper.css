@@ -84,3 +84,13 @@
 .btn.oauth-btn:disabled { opacity: .7; cursor: progress; }
 .btn.oauth-btn .g-mark { width: 18px; height: 18px; flex: none; }
 .auth-card .oauth-btn + .divider { margin: 18px 0 4px; }
+
+/* Privacy policy and terms: a single readable column of serif headings and body text */
+.legal { max-width: 720px; margin: 0 auto; padding: 56px 24px 80px; font-size: 15px; line-height: 1.7; color: var(--text-2); }
+.legal h1 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 5vw, 52px); letter-spacing: -.02em; line-height: 1.05; color: var(--text); margin: 0 0 8px; }
+.legal-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 0 0 28px; }
+.legal h2 { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--text); margin: 36px 0 10px; letter-spacing: -.01em; }
+.legal ul { padding-left: 20px; margin: 0 0 12px; }
+.legal li { margin-bottom: 8px; }
+.legal b { color: var(--text); font-weight: 500; }
+.legal a { color: var(--primary); }

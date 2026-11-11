@@ -179,7 +179,7 @@ export default function Landing() {
         </motion.div>
       </section>
 
-      <footer className="site row between"><span>© 2026 ResumeIQ</span><span>ATS scores are estimates produced by this app's own models.</span></footer>
+      <footer className="site row between"><span>© 2026 ResumeIQ</span><span className="row" style={{ gap: 16 }}><span className="hide-sm">ATS scores are estimates produced by this app's own models.</span><TLink to="/privacy">Privacy</TLink><TLink to="/terms">Terms</TLink></span></footer>
     </div>
   );
 }

@@ -12,6 +12,7 @@ import Auth from "./pages/Auth.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Jobs from "./pages/Jobs.jsx";
 import Landing from "./pages/Landing.jsx";
+import Legal from "./pages/Legal.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Optimizer from "./pages/Optimizer.jsx";
 import Pricing from "./pages/Pricing.jsx";
@@ -58,6 +59,8 @@ export default function App() {
           <Route path="/" element={<Landing />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/auth.html" element={<Auth />} />
+          <Route path="/privacy" element={<Legal doc="privacy" />} />
+          <Route path="/terms" element={<Legal doc="terms" />} />
           <Route path="/pricing" element={<PricingRoute />} />
           <Route element={<RequireAuth><Shell /></RequireAuth>}>
             <Route path="/dashboard" element={<Dashboard />} />
