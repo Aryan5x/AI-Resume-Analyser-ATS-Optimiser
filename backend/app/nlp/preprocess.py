@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from pathlib import Path
 from functools import lru_cache
 from typing import Iterable
 
@@ -31,13 +32,25 @@ _PROTECT = {"c++": "cplusplus", "c#": "csharp", ".net": "dotnet", "node.js": "no
 _PROTECT_RE = re.compile("|".join(re.escape(k) for k in sorted(_PROTECT, key=len, reverse=True)))
 
 
+# NLTK data lives in a project folder the app owns. NLTK 3.10 refuses to read a corpus whose real path
+# differs from the folder it was found in, which breaks every read when the default folder is redirected
+# (Windows app virtualisation of AppData\Roaming, symlinked home directories).
+_NLTK_DIR = Path(__file__).resolve().parents[3] / ".nltk_data"
+_NLTK_PACKAGES = [("stopwords", "corpora/stopwords"), ("wordnet", "corpora/wordnet"),
+                  ("omw-1.4", "corpora/omw-1.4"), ("punkt_tab", "tokenizers/punkt_tab")]
+
+
+@lru_cache(maxsize=1)
 def _ensure_nltk() -> None:
-    for pkg, path in [("stopwords", "corpora/stopwords"), ("wordnet", "corpora/wordnet"),
-                      ("omw-1.4", "corpora/omw-1.4"), ("punkt_tab", "tokenizers/punkt_tab")]:
+    _NLTK_DIR.mkdir(exist_ok=True)
+    local = str(_NLTK_DIR)
+    if local not in nltk.data.path:
+        nltk.data.path.insert(0, local)
+    for pkg, path in _NLTK_PACKAGES:
         try:
-            nltk.data.find(path)
-        except LookupError:  # pragma: no cover - first run only
-            nltk.download(pkg, quiet=True)
+            nltk.data.find(path, paths=[local])
+        except LookupError:  # first run only
+            nltk.download(pkg, download_dir=local, quiet=True)
 
 
 @lru_cache(maxsize=1)

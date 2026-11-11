@@ -1,0 +1,79 @@
+/* Resume gallery: a 3D stage of paper sheets with a mode bar, and the detail panel. Paper and ink only. */
+.rg-stage { position: relative; height: 580px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden;
+  perspective: 1100px; perspective-origin: 50% 45%; touch-action: pan-y; user-select: none; cursor: grab; outline: none; }
+.rg-stage.dragging, .rg-stage.dragging .rg-card { cursor: grabbing; }
+.rg-stage:focus-visible { box-shadow: 0 0 0 2px var(--text); }
+.rg-world { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; } /* sheets behind its plane must still get clicks */
+
+.rg-card { position: absolute; left: 50%; top: 50%; width: var(--cw); margin-left: calc(var(--cw) / -2); margin-top: calc(var(--cw) * -.647);
+  aspect-ratio: 8.5 / 11; cursor: pointer; will-change: transform, opacity; opacity: 0; pointer-events: auto; }
+.rg-idx { position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 7px; display: flex; gap: 8px; align-items: baseline;
+  font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; pointer-events: none; }
+.rg-idx b { font-weight: 500; color: var(--text-2); }
+.rg-idx span { overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translateY(3px); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+.rg-card:hover .rg-idx span { opacity: 1; transform: none; }
+
+/* the sheet scales with --cw: every size inside is in em */
+.rg-sheet { width: 100%; height: 100%; background: #fffdf8; color: #1f1b16; border-radius: 3px; overflow: hidden;
+  font-size: calc(var(--cw, 240px) * .04); line-height: 1.5; padding: 2em 2em 1.6em;
+  border: 1px solid rgba(31, 27, 22, .08); box-shadow: 0 1px 2px rgba(31, 27, 22, .06), 0 1.6em 3.6em rgba(31, 27, 22, .16); }
+[data-theme="dark"] .rg-sheet { border-color: transparent; box-shadow: 0 1.6em 3.8em rgba(0, 0, 0, .6); }
+.rg-name { font-family: var(--display); font-size: 1.8em; line-height: 1.1; letter-spacing: -.01em; }
+.rg-head { color: #7b7266; font-size: .95em; margin: .3em 0 .4em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rg-h { font-size: .8em; font-weight: 600; color: #5e554a; margin: 1.1em 0 .45em; padding-bottom: .3em; border-bottom: 1px solid rgba(31, 27, 22, .12); }
+.rg-role { font-size: .95em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: .2em; }
+.rg-role b { font-weight: 600; }
+.rg-ln { display: block; height: .38em; border-radius: 2px; background: #ece6db; margin: .55em 0; }
+.rg-skills { display: flex; flex-wrap: wrap; gap: .3em .5em; margin-bottom: .4em; }
+.rg-skills span { padding: 0 .2em; background: linear-gradient(transparent 10%, rgba(250, 204, 21, .5) 10%, rgba(250, 204, 21, .5) 90%, transparent 90%); }
+
+.rg-title { position: absolute; top: 26px; left: 30px; z-index: 2; pointer-events: none; }
+.rg-title h2 { font-family: var(--display); font-weight: 400; font-size: 60px; line-height: .95; letter-spacing: -.03em; margin: 0 0 12px;
+  transition: font-size .45s var(--ease); }
+.rg-title.small h2 { font-size: 30px; margin-bottom: 8px; }
+
+.rg-foot { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 2; display: flex; align-items: center; gap: 16px; pointer-events: none; }
+.rg-foot > * { pointer-events: auto; }
+.rg-modes { display: flex; gap: 4px; flex-wrap: wrap; }
+.rg-modes button { font-family: var(--mono); font-size: 11px; font-weight: 500; text-transform: uppercase; padding: 5px 9px; border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-2); transition: background-color .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease); }
+.rg-modes button i { font-style: normal; color: var(--muted); margin-right: 6px; }
+.rg-modes button:hover { border-color: var(--border-strong); color: var(--text); }
+.rg-modes button.on { background: var(--text); border-color: var(--text); color: var(--bg); }
+.rg-modes button.on i { color: inherit; opacity: .55; }
+.rg-hint { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.rg-tablebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+
+.rg-back { position: fixed; inset: 0; z-index: 120; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(6px);
+  display: grid; place-items: center; padding: 24px; }
+.rg-detail { width: min(960px, 100%); max-height: calc(100vh - 48px); overflow: auto; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 36px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: var(--shadow-lg); perspective: 1200px; }
+.rg-detail-sheet { --cw: 360px; aspect-ratio: 8.5 / 11; }
+.rg-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.rg-upload h3 { margin-bottom: 0; }
+
+@media (max-width: 860px) {
+  .rg-stage { height: 480px; }
+  .rg-title { top: 18px; left: 18px; }
+  .rg-title h2 { font-size: 40px; }
+  .rg-title.small h2 { font-size: 24px; }
+  .rg-foot { left: 10px; right: 10px; bottom: 10px; }
+  .rg-modes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .rg-modes button { flex: none; }
+  .rg-hint { display: none; }
+  .rg-detail { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px; }
+  .rg-detail-sheet { --cw: 260px; max-width: 260px; margin: 0 auto; width: 100%; }
+  .rg-upload .grid.g2 { grid-template-columns: minmax(0, 1fr); }
+  .rg-upload .field { margin-top: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) { .rg-back { backdrop-filter: none; } .rg-title h2 { transition: none; } }
+
+/* Faint editorial lines behind the app: rows of words sliding sideways at different speeds as you scroll */
+.scroll-lines { position: fixed; inset: 56px 0 0; z-index: 0; pointer-events: none; overflow: hidden; display: flex; flex-direction: column;
+  justify-content: space-around; color: var(--text); opacity: .045; }
+[data-theme="dark"] .scroll-lines { opacity: .055; }
+.sl-row { white-space: nowrap; font-family: var(--display); font-size: clamp(72px, 10vw, 168px); line-height: 1; letter-spacing: -.03em; }
+.sl-row:nth-child(even) { font-style: italic; }
+.sl-track { display: inline-flex; will-change: transform; }
+.sl-track span { padding-right: .35em; }
+.main { position: relative; z-index: 1; }

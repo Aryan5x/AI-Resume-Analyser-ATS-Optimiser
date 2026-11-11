@@ -8,6 +8,7 @@ import { useSession } from "../lib/session.jsx";
 import CreateMenu from "./CreateMenu.jsx";
 import { routeMeta, TLink, useCurtain } from "./Curtains.jsx";
 import Icon from "./Icon.jsx";
+import ScrollLines from "./ScrollLines.jsx";
 import { Brand, EASE_OUT, ThemeToggle } from "./UI.jsx";
 
 const NAV = [
@@ -109,6 +110,7 @@ export default function Shell({ children }) {
       )}
       {open && <div className="scrim" onClick={() => setOpen(false)} />}
 
+      <ScrollLines />
       <div className="main">
         <motion.main className="content" key={loc.pathname + loc.search}
           initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE_OUT }}>
