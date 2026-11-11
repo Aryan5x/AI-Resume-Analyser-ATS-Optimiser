@@ -64,7 +64,7 @@ app = FastAPI(title=settings.app_name, version=__version__, lifespan=lifespan,
               description="Resume parsing, NLP skill extraction, ML similarity/classification, ATS scoring, "
                           "AI rewriting, application tracking and a Pro career assistant.")
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_list, allow_credentials=True,
-                   allow_methods=["*"], allow_headers=["*"])
+                   allow_methods=["*"], allow_headers=["*"], expose_headers=["Content-Disposition"])
 
 
 @app.middleware("http")

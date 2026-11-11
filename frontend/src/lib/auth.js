@@ -1,13 +1,14 @@
 // Auth client: Supabase Auth when the server is configured for it (real e-mails for sign-up confirmation and
 // password reset), otherwise the built-in JWT login. The server decides via GET /api/auth/config.
 import { createClient } from "@supabase/supabase-js";
+import { API_BASE } from "./base.js";
 
 const LOCAL_KEY = "resumeiq.token";
 let cfgPromise = null;
 let client = null;
 
 export function authConfig() {
-  cfgPromise ||= fetch("/api/auth/config").then(r => r.json()).catch(() => ({ provider: "local" }));
+  cfgPromise ||= fetch(`${API_BASE}/api/auth/config`).then(r => r.json()).catch(() => ({ provider: "local" }));
   return cfgPromise;
 }
 

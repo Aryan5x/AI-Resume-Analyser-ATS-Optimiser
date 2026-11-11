@@ -6,3 +6,4 @@ ml/datasets/raw
 ml/datasets/processed
 ml/datasets/private
 uploads/*
+models/sbert

@@ -1,5 +1,6 @@
 // Minimal API client: attaches the current access token (Supabase or local), JSON helpers, typed errors.
 import { getToken, signOut } from "./auth.js";
+import { API_BASE } from "./base.js";
 
 export class ApiError extends Error {
   constructor(status, detail) {
@@ -23,7 +24,7 @@ async function request(method, path, body, opts = {}) {
   }
   let res;
   try {
-    res = await fetch(path, { method, headers, body: payload });
+    res = await fetch(API_BASE + path, { method, headers, body: payload });
   } catch {
     throw new ApiError(0, "Cannot reach the server. Is the backend running?");
   }
