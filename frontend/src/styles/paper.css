@@ -76,3 +76,11 @@
 .dropzone .drop-icon { background: var(--surface-2); color: var(--text); }
 .chip.neutral { background: transparent; color: var(--text-2); border: 1px solid var(--border-strong); }
 .bullet.accepted { background: var(--surface-2); border-color: var(--text); }
+
+/* Continue with Google: a paper button with an ink hairline; only the G mark keeps Google's colours */
+.btn.oauth-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); box-shadow: var(--shadow-sm);
+  gap: 10px; font-weight: 500; transition: border-color .15s var(--ease), background-color .15s var(--ease); }
+.btn.oauth-btn:hover:not(:disabled) { border-color: var(--text); background: var(--surface); }
+.btn.oauth-btn:disabled { opacity: .7; cursor: progress; }
+.btn.oauth-btn .g-mark { width: 18px; height: 18px; flex: none; }
+.auth-card .oauth-btn + .divider { margin: 18px 0 4px; }
