@@ -62,6 +62,7 @@ async def lifespan(_: FastAPI):
              ", ".join(f"{a['name']}={'ok' if a['loaded'] else 'MISSING'}" for a in st["artifacts"]))
     log.info("LLM provider: %s | payments: %s | database: %s", get_provider().info(), settings.effective_payment_provider,
              engine.dialect.name)
+    release()  # unpickling the models leaves large freed buffers behind; give them back before serving
     yield
 
 
