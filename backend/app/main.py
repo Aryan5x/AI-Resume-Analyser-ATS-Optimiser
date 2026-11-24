@@ -11,6 +11,7 @@ import logging
 import time
 from contextlib import asynccontextmanager
 
+import anyio.to_thread
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
@@ -20,6 +21,7 @@ from sqlalchemy import inspect
 from app import __version__
 from app.api import analysis, applications, auth, billing, optimizer, pro, resumes
 from app.core.config import ROOT, settings
+from app.core.memory import is_heavy, release
 from app.database.session import Base, SessionLocal, engine
 from app.ml.registry import get_registry, init_registry
 from app.services.llm.providers import get_provider
@@ -45,6 +47,9 @@ def ensure_schema() -> None:
 async def lifespan(_: FastAPI):
     for problem in settings.validate_for_production():
         raise RuntimeError(f"Unsafe production configuration: {problem}")
+    # Sync endpoints run in a thread pool; each busy thread can hold a parsed resume and model buffers, so a small
+    # pool keeps peak memory bounded on small instances (THREADPOOL_SIZE).
+    anyio.to_thread.current_default_thread_limiter().total_tokens = settings.threadpool_size
     settings.upload_dir.mkdir(parents=True, exist_ok=True)
     ensure_schema()
     with SessionLocal() as db:
@@ -65,6 +70,14 @@ app = FastAPI(title=settings.app_name, version=__version__, lifespan=lifespan,
                           "AI rewriting, application tracking and a Pro career assistant.")
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_list, allow_credentials=True,
                    allow_methods=["*"], allow_headers=["*"], expose_headers=["Content-Disposition"])
+
+
+@app.middleware("http")
+async def free_memory_after_heavy_requests(request: Request, call_next):
+    resp = await call_next(request)
+    if is_heavy(request.method, request.url.path):
+        release()
+    return resp
 
 
 @app.middleware("http")

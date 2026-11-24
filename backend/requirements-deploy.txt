@@ -26,16 +26,17 @@ pymupdf>=1.24
 python-docx>=1.1
 reportlab>=4.0
 
-# NLP / ML
-numpy>=1.26
-pandas>=2.2
-scipy>=1.11
-scikit-learn>=1.5
-xgboost>=2.0
-joblib>=1.4
-nltk>=3.8
-spacy>=3.7
-gensim>=4.3
+# NLP / ML: pinned to the versions the models in models/ were trained and pickled with
+# (model_metadata.json). Unpickling with other versions warns and can change predictions.
+numpy==2.4.6
+pandas==3.0.0
+scipy==1.17.0
+scikit-learn==1.8.0
+xgboost==3.2.0
+joblib==1.5.3
+nltk==3.10.4
+spacy==3.8.18
+gensim==4.4.0
 
 # Generative AI providers
 anthropic>=2.6

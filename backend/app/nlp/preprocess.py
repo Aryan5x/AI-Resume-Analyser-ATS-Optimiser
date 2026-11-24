@@ -71,6 +71,45 @@ def _lemmatizer() -> WordNetLemmatizer:
     return WordNetLemmatizer()
 
 
+# Noun lemmatization without loading all of WordNet (~130 MB through NLTK). wordnet_nouns.txt.gz holds the noun
+# lemmas and noun exceptions (built by backend/scripts/build_noun_lemmas.py); lemmatize_noun() mirrors
+# WordNetLemmatizer().lemmatize(word) for pos="n" (NLTK's _morphy) and gives identical output.
+_NOUN_FILE = Path(__file__).with_name("wordnet_nouns.txt.gz")
+_NOUN_SUBS = (("s", ""), ("ses", "s"), ("ves", "f"), ("xes", "x"), ("zes", "z"), ("ches", "ch"), ("shes", "sh"),
+              ("men", "man"), ("ies", "y"))
+
+
+@lru_cache(maxsize=1)
+def _noun_data() -> tuple[frozenset[str], dict[str, list[str]]] | None:
+    if not _NOUN_FILE.exists():
+        return None
+    import gzip
+    lemmas, exc, in_exc = [], {}, False
+    with gzip.open(_NOUN_FILE, "rt", encoding="utf-8") as f:
+        for line in f:
+            line = line.rstrip("\n")
+            if line.startswith("#"):
+                in_exc = in_exc or line == "#exceptions"
+                continue
+            if in_exc:
+                form, *targets = line.split()
+                exc[form] = targets
+            elif line:
+                lemmas.append(line)
+    return frozenset(lemmas), exc
+
+
+@lru_cache(maxsize=65536)
+def lemmatize_noun(word: str) -> str:
+    data = _noun_data()
+    if data is None:  # data file missing: fall back to NLTK's WordNet
+        return _lemmatizer().lemmatize(word)
+    nouns, exc = data
+    forms = exc[word] if word in exc else [word[: -len(old)] + new for old, new in _NOUN_SUBS if word.endswith(old)]
+    found = [f for f in dict.fromkeys([word, *forms]) if f in nouns]
+    return min(found, key=len) if found else word
+
+
 def normalize_unicode(text: str) -> str:
     """NFKC-normalize, unify bullets/dashes/quotes, collapse spaces (keeps newlines)."""
     if not text:
@@ -102,13 +141,13 @@ def tokenize(text: str) -> list[str]:
 
 
 def lemmatize_tokens(tokens: Iterable[str], remove_stopwords: bool = True) -> list[str]:
-    lem, sw = _lemmatizer(), _stopwords()
+    sw = _stopwords()
     out = []
     for t in tokens:
         t = t.strip(".-/")
         if not t or (remove_stopwords and t in sw) or t.isdigit() or len(t) == 1 and t not in {"c", "r"}:
             continue
-        out.append(lem.lemmatize(t))
+        out.append(lemmatize_noun(t))
     return out
 
 

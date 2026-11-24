@@ -27,7 +27,7 @@ def _ctx(db: Session, user: User, body: ProRequestIn, feature: str):
     prep = pro.prepare(resume.parsed, body.target_role, body.target_company, body.job_description,
                        body.experience_level or user.experience_level)
     if not prep["reqs"]:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY,
+        raise HTTPException(422,
                             "No requirements found for this role. Paste a job description or choose a role from the list.")
     return resume, prep
 

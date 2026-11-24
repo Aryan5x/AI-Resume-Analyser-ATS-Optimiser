@@ -43,7 +43,7 @@ def _resume_for(resume: Resume, text: str, use_corrections: bool):
 def run_analysis(db: Session, user: User, resume: Resume, jd_text: str, jd_title: str | None = None,
                  company: str | None = None, version: ResumeVersion | None = None, count_quota: bool = True) -> ResumeAnalysis:
     if len((jd_text or "").split()) < 15:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Please paste a fuller job description (at least ~15 words).")
+        raise HTTPException(422, "Please paste a fuller job description (at least ~15 words).")
     if count_quota:
         subs.consume_quota(db, user, "analyses_per_month")
     t0 = time.time()

@@ -62,7 +62,7 @@ def create_resume(db: Session, user: User, data: bytes, filename: str, title: st
     try:
         doc = extract_text(data, filename)
     except DocumentError as exc:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, detail={"code": exc.code, "message": exc.message}) from exc
+        raise HTTPException(422, detail={"code": exc.code, "message": exc.message}) from exc
     parsed = parse_resume(doc.text)
     domain = predict_domain(get_registry().get("resume_classifier"), doc.text)
     path = _store_file(user.id, data, "." + doc.file_type)

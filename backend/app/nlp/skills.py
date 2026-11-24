@@ -60,9 +60,11 @@ class SkillMatch:
 
 @lru_cache(maxsize=1)
 def get_nlp():
-    """Shared spaCy pipeline (tokenizer + tagger + NER). Loaded once per process."""
+    """Shared spaCy pipeline (tokenizer + NER). Loaded once per process."""
     try:
-        return spacy.load("en_core_web_sm", disable=["lemmatizer"])
+        # only the tokenizer and NER are used (PhraseMatcher + name/location guesses); leaving the tagger and
+        # parser out saves memory and time
+        return spacy.load("en_core_web_sm", exclude=["tagger", "parser", "attribute_ruler", "lemmatizer"])
     except OSError:  # model not installed: fall back to a blank tokenizer (NER unavailable)
         return spacy.blank("en")
 

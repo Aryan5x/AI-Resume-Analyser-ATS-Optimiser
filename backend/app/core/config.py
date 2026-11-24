@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     upload_dir: Path = ROOT / "uploads"
     max_upload_mb: int = 5
     load_sbert: bool = True
+    threadpool_size: int = 40  # worker threads for sync endpoints; keep small (e.g. 4) on 512 MB hosts
     plans_config: Path = ROOT / "backend" / "app" / "core" / "plans.json"
 
     # Generative AI (configurable provider): anthropic | gemini | openai | rule_based
