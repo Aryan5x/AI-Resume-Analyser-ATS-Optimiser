@@ -7,8 +7,27 @@ const LOCAL_KEY = "resumeiq.token";
 let cfgPromise = null;
 let client = null;
 
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// The API can be asleep (free hosting spins it down when idle) and takes up to a minute to wake. Keep asking until it
+// answers instead of guessing: falling back to "local" here would hide Google sign-in and send logins to the wrong place.
+async function loadConfig() {
+  const deadline = Date.now() + 100_000;
+  let wait = 1000;
+  for (;;) {
+    try {
+      const r = await fetch(`${API_BASE}/api/auth/config`, { cache: "no-store" });
+      if (r.ok) return await r.json();
+    } catch { /* server waking up or offline: try again */ }
+    if (Date.now() > deadline) throw new Error("Can't reach the server right now. Please try again in a minute.");
+    await sleep(wait);
+    wait = Math.min(wait * 1.6, 5000);
+  }
+}
+
+/** Which sign-in the server uses. Retries while the API wakes up; a failure is not cached, so a later call tries again. */
 export function authConfig() {
-  cfgPromise ||= fetch(`${API_BASE}/api/auth/config`).then(r => r.json()).catch(() => ({ provider: "local" }));
+  cfgPromise ||= loadConfig().catch(e => { cfgPromise = null; throw e; });
   return cfgPromise;
 }
 

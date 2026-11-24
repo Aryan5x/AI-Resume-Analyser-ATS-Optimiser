@@ -39,6 +39,7 @@ export default function Auth() {
   const [mode, setMode] = useState(q.get("mode") === "register" || q.get("mode") === "signup" ? "signup" : "signin");
   const [view, setView] = useState(q.get("mode") === "reset" ? "reset" : "main");
   const [cfg, setCfg] = useState(null);
+  const [cfgError, setCfgError] = useState("");
   const [sb, setSb] = useState(null);
   const [form, setForm] = useState({ email: "", password: "", full_name: "" });
   const [showPw, setShowPw] = useState(false);
@@ -60,8 +61,14 @@ export default function Auth() {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const c = await authConfig();
-      const client = await supabase().catch(e => { setError(e.message); return null; });
+      let c, client;
+      try {
+        c = await authConfig();  // waits while a sleeping API wakes up
+        client = await supabase();
+      } catch (e) {
+        if (alive) setCfgError(e.message);
+        return;
+      }
       if (!alive) return;
       setCfg(c); setSb(client);
       if (client) {
@@ -85,6 +92,7 @@ export default function Auth() {
     e.preventDefault();
     const email = form.email.trim().toLowerCase(), password = form.password, fullName = form.full_name.trim();
     setError("");
+    if (!cfg) return setError("Still connecting to the server. Give it a few seconds and try again.");
     if (!/^\S+@\S+\.\S+$/.test(email) || !password) return setError("Enter a valid e-mail and your password.");
     if (up && !validPw(password)) return setError("Use at least 8 characters with letters and numbers.");
     setBusy(true);
@@ -203,10 +211,12 @@ export default function Auth() {
                 <p className="text-2" style={{ margin: 0 }}>{up ? "Free to start. Upgrade to Pro when you need it" : "Your resumes, analyses and applications"}</p>
                 <Segmented id="auth" className="seg" value={mode} onChange={m => { setMode(m); setError(""); }}
                   options={[{ value: "signin", label: "Sign in" }, { value: "signup", label: "Create account" }]} />
-                {sb && <>
-                  <motion.button type="button" className="btn oauth-btn block lg" onClick={google} disabled={gBusy}
-                    whileHover={gBusy ? undefined : { y: -1 }} whileTap={gBusy ? undefined : { scale: 0.985 }}>
-                    <GoogleMark /><span>{gBusy ? "Opening Google…" : up ? "Sign up with Google" : "Continue with Google"}</span>
+                {cfgError && <div className="alert warning"><Icon name="alert" /><div>{cfgError}
+                  <div className="mt-s"><button type="button" className="btn sm secondary" onClick={() => location.reload()}>Try again</button></div></div></div>}
+                {(sb || (!cfg && !cfgError)) && <>
+                  <motion.button type="button" className="btn oauth-btn block lg" onClick={google} disabled={gBusy || !sb}
+                    whileHover={gBusy || !sb ? undefined : { y: -1 }} whileTap={gBusy || !sb ? undefined : { scale: 0.985 }}>
+                    <GoogleMark /><span>{!sb ? "Connecting to the server…" : gBusy ? "Opening Google…" : up ? "Sign up with Google" : "Continue with Google"}</span>
                   </motion.button>
                   <div className="divider">or with e-mail</div>
                 </>}

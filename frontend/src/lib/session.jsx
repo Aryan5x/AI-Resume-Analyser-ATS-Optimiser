@@ -10,7 +10,9 @@ export function SessionProvider({ children }) {
   const [state, setState] = useState({ status: "loading", user: null });
 
   const refresh = useCallback(async () => {
-    if (!(await isLoggedIn())) { setState({ status: "out", user: null }); return null; }
+    let signedIn = false;
+    try { signedIn = await isLoggedIn(); } catch { /* server unreachable: treat as signed out; the sign-in page retries */ }
+    if (!signedIn) { setState({ status: "out", user: null }); return null; }
     try {
       const user = await api.get("/api/auth/me");
       setState({ status: "in", user });
@@ -32,7 +34,7 @@ export function SessionProvider({ children }) {
     const onExpired = () => setState({ status: "out", user: null });
     window.addEventListener("resumeiq:signed-out", onExpired);
     let unsub = () => {};
-    supabase().then(sb => {
+    supabase().catch(() => null).then(sb => {
       if (!sb) return;
       const { data } = sb.auth.onAuthStateChange(event => { if (event === "SIGNED_OUT") onExpired(); });
       unsub = () => data.subscription.unsubscribe();
