@@ -23,6 +23,7 @@ DROP TABLE IF EXISTS `saved_projects`;
 DROP TABLE IF EXISTS `resumes`;
 DROP TABLE IF EXISTS `job_descriptions`;
 DROP TABLE IF EXISTS `feature_usage`;
+DROP TABLE IF EXISTS `admin_audit_log`;
 DROP TABLE IF EXISTS `users`;
 DROP TABLE IF EXISTS `subscription_plans`;
 DROP TABLE IF EXISTS `revoked_tokens`;
@@ -64,6 +65,9 @@ CREATE TABLE users (
 	target_role VARCHAR(120), 
 	target_company VARCHAR(120), 
 	experience_level VARCHAR(30), 
+	banned_at DATETIME, 
+	ban_reason VARCHAR(300), 
+	last_seen_at DATETIME, 
 	created_at DATETIME NOT NULL, 
 	updated_at DATETIME NOT NULL, 
 	PRIMARY KEY (id)
@@ -71,6 +75,25 @@ CREATE TABLE users (
 
 CREATE UNIQUE INDEX ix_users_email ON users (email);
 CREATE UNIQUE INDEX ix_users_supabase_id ON users (supabase_id);
+
+CREATE TABLE admin_audit_log (
+	id INTEGER NOT NULL AUTO_INCREMENT, 
+	admin_id INTEGER, 
+	admin_email VARCHAR(255) NOT NULL, 
+	action VARCHAR(60) NOT NULL, 
+	target_user_id INTEGER, 
+	target_email VARCHAR(255), 
+	details JSON NOT NULL, 
+	created_at DATETIME NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(admin_id) REFERENCES users (id) ON DELETE SET NULL, 
+	FOREIGN KEY(target_user_id) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE INDEX ix_admin_audit_log_action ON admin_audit_log (action);
+CREATE INDEX ix_admin_audit_log_admin_id ON admin_audit_log (admin_id);
+CREATE INDEX ix_admin_audit_log_created_at ON admin_audit_log (created_at);
+CREATE INDEX ix_admin_audit_log_target_user_id ON admin_audit_log (target_user_id);
 
 CREATE TABLE feature_usage (
 	id INTEGER NOT NULL AUTO_INCREMENT, 

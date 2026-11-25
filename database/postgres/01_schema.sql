@@ -29,6 +29,7 @@ DROP TABLE IF EXISTS "saved_projects" CASCADE;
 DROP TABLE IF EXISTS "resumes" CASCADE;
 DROP TABLE IF EXISTS "job_descriptions" CASCADE;
 DROP TABLE IF EXISTS "feature_usage" CASCADE;
+DROP TABLE IF EXISTS "admin_audit_log" CASCADE;
 DROP TABLE IF EXISTS "users" CASCADE;
 DROP TABLE IF EXISTS "subscription_plans" CASCADE;
 DROP TABLE IF EXISTS "revoked_tokens" CASCADE;
@@ -70,6 +71,9 @@ CREATE TABLE users (
 	target_role VARCHAR(120), 
 	target_company VARCHAR(120), 
 	experience_level VARCHAR(30), 
+	banned_at TIMESTAMP WITH TIME ZONE, 
+	ban_reason VARCHAR(300), 
+	last_seen_at TIMESTAMP WITH TIME ZONE, 
 	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
 	updated_at TIMESTAMP WITH TIME ZONE NOT NULL, 
 	PRIMARY KEY (id)
@@ -77,6 +81,25 @@ CREATE TABLE users (
 
 CREATE UNIQUE INDEX ix_users_email ON users (email);
 CREATE UNIQUE INDEX ix_users_supabase_id ON users (supabase_id);
+
+CREATE TABLE admin_audit_log (
+	id SERIAL NOT NULL, 
+	admin_id INTEGER, 
+	admin_email VARCHAR(255) NOT NULL, 
+	action VARCHAR(60) NOT NULL, 
+	target_user_id INTEGER, 
+	target_email VARCHAR(255), 
+	details JSON NOT NULL, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(admin_id) REFERENCES users (id) ON DELETE SET NULL, 
+	FOREIGN KEY(target_user_id) REFERENCES users (id) ON DELETE SET NULL
+);
+
+CREATE INDEX ix_admin_audit_log_action ON admin_audit_log (action);
+CREATE INDEX ix_admin_audit_log_admin_id ON admin_audit_log (admin_id);
+CREATE INDEX ix_admin_audit_log_created_at ON admin_audit_log (created_at);
+CREATE INDEX ix_admin_audit_log_target_user_id ON admin_audit_log (target_user_id);
 
 CREATE TABLE feature_usage (
 	id SERIAL NOT NULL, 
@@ -397,6 +420,7 @@ ALTER TABLE resume_versions ADD CONSTRAINT fk_resume_versions_analysis_id FOREIG
 ALTER TABLE "revoked_tokens" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "subscription_plans" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "users" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "admin_audit_log" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "feature_usage" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "job_descriptions" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "resumes" ENABLE ROW LEVEL SECURITY;

@@ -34,6 +34,16 @@ async function request(method, path, body, opts = {}) {
     window.dispatchEvent(new CustomEvent("resumeiq:signed-out", { detail: { expired: true } }));
     throw new ApiError(401, "Please sign in again.");
   }
+  if (res.status === 403) {
+    const body = await res.clone().json().catch(() => ({}));
+    if (body.detail?.code === "account_suspended") {
+      // banned from the admin panel: end the session and tell them why on the sign-in page
+      try { sessionStorage.setItem("resumeiq.notice", body.detail.message); } catch { /* storage blocked */ }
+      await signOut();
+      window.dispatchEvent(new CustomEvent("resumeiq:signed-out", { detail: { suspended: true } }));
+      throw new ApiError(403, body.detail);
+    }
+  }
   if (opts.raw) {
     if (!res.ok) throw new ApiError(res.status, (await res.json().catch(() => ({}))).detail);
     return res;

@@ -93,15 +93,17 @@ def status_summary(db: Session, user: User) -> dict:
     }
 
 
-def activate_pro(db: Session, user: User, plan: SubscriptionPlan, source_ref: str) -> UserSubscription:
-    """Extend (or start) Pro. Buying again while active stacks the new period on top of the current end."""
+def activate_pro(db: Session, user: User, plan: SubscriptionPlan, source_ref: str, days: int | None = None,
+                 event_type: str = "subscription.activated") -> UserSubscription:
+    """Extend (or start) Pro. Buying again while active stacks the new period on top of the current end.
+    `days` overrides the plan length (free Pro granted from the admin panel)."""
     now = datetime.now(timezone.utc)
     sub = current_subscription(db, user)
     start = now
     if sub and sub.status in ("pro_active", "cancelled") and _aware(sub.current_period_end) > now:
         start = _aware(sub.current_period_end)
     new = UserSubscription(user_id=user.id, plan_id=plan.id, status="pro_active", current_period_start=now,
-                           current_period_end=start + timedelta(days=plan.duration_days or 30))
+                           current_period_end=start + timedelta(days=days or plan.duration_days or 30))
     if sub and sub.status in ("pro_active", "cancelled") and _aware(sub.current_period_end) > now:
         sub.status = "pro_expired"  # superseded by the extended subscription
         new.current_period_start = _aware(sub.current_period_start) or now
@@ -110,7 +112,7 @@ def activate_pro(db: Session, user: User, plan: SubscriptionPlan, source_ref: st
         db.delete(p)
     db.add(new)
     db.flush()
-    db.add(SubscriptionEvent(user_id=user.id, subscription_id=new.id, event_type="subscription.activated",
+    db.add(SubscriptionEvent(user_id=user.id, subscription_id=new.id, event_type=event_type,
                              payload={"plan": plan.code, "ref": source_ref, "period_end": new.current_period_end.isoformat()}))
     return new
 

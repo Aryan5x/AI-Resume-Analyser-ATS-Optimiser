@@ -62,6 +62,18 @@ class SupabaseVerifier:
         except httpx.HTTPError:
             return False
 
+    def set_banned(self, supabase_id: str, banned: bool) -> bool:
+        """Ban/unban in Supabase Auth too, so a banned user can't even get a new session (needs the service role key)."""
+        key = settings.supabase_service_role_key
+        if not key:
+            return False
+        try:
+            r = httpx.put(f"{self.issuer}/admin/users/{supabase_id}", json={"ban_duration": "876000h" if banned else "none"},
+                          headers={"apikey": key, "Authorization": f"Bearer {key}"}, timeout=10)
+            return r.status_code == 200
+        except httpx.HTTPError:
+            return False
+
 
 @lru_cache(maxsize=1)
 def get_verifier() -> SupabaseVerifier | None:

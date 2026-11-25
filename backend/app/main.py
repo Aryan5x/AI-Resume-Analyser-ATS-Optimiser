@@ -19,7 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import inspect
 
 from app import __version__
-from app.api import analysis, applications, auth, billing, optimizer, pro, resumes
+from app.api import admin, analysis, applications, auth, billing, optimizer, pro, resumes
 from app.core.config import ROOT, settings
 from app.core.memory import is_heavy, release
 from app.database.session import Base, SessionLocal, engine
@@ -35,6 +35,14 @@ def ensure_schema() -> None:
     """SQLite (tests/fallback): create tables. PostgreSQL/MySQL: schema comes from database/*.sql or Alembic; just verify."""
     if engine.dialect.name == "sqlite":
         Base.metadata.create_all(engine)
+        # create_all never alters existing tables: add nullable columns introduced since the local file was created
+        insp = inspect(engine)
+        with engine.begin() as conn:
+            for table in Base.metadata.sorted_tables:
+                have = {c["name"] for c in insp.get_columns(table.name)}
+                for col in table.columns:
+                    if col.name not in have and col.nullable:
+                        conn.exec_driver_sql(f'ALTER TABLE "{table.name}" ADD COLUMN "{col.name}" {col.type.compile(engine.dialect)}')
         return
     missing = set(Base.metadata.tables) - set(inspect(engine).get_table_names())
     if missing:
@@ -96,7 +104,8 @@ async def unhandled(request: Request, exc: Exception):
     return JSONResponse(status_code=500, content={"detail": "Something went wrong on our side. Please try again."})
 
 
-for r in (auth.router, resumes.router, analysis.router, optimizer.router, applications.router, billing.router, pro.router):
+for r in (auth.router, resumes.router, analysis.router, optimizer.router, applications.router, billing.router, pro.router,
+          admin.router):
     app.include_router(r)
 
 

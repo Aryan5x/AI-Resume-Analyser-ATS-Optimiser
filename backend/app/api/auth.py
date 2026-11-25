@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import select
@@ -12,11 +11,11 @@ from app.api.deps import current_token, current_user
 from app.core.config import settings
 from app.core.ratelimit import limiter
 from app.core.security import create_access_token, hash_password, verify_password
-from app.core.supabase_auth import get_verifier, public_config
+from app.core.supabase_auth import public_config
 from app.database.session import get_db
-from app.models import Resume, RevokedToken, User
+from app.models import RevokedToken, User
 from app.schemas import LoginIn, PasswordChangeIn, ProfileIn, RegisterIn, TokenOut, UserOut
-from app.services import subscription_service as subs
+from app.services import account_service, subscription_service as subs
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -95,9 +94,4 @@ def change_password(body: PasswordChangeIn, user: User = Depends(current_user), 
 @router.delete("/me", status_code=status.HTTP_204_NO_CONTENT)
 def delete_account(user: User = Depends(current_user), db: Session = Depends(get_db)):
     """Privacy: delete the account, all resumes (files included) and every related row."""
-    for r in db.scalars(select(Resume).where(Resume.user_id == user.id)):
-        Path(r.file_path).unlink(missing_ok=True)
-    if user.supabase_id and (v := get_verifier()):
-        v.delete_user(user.supabase_id)  # only with SUPABASE_SERVICE_ROLE_KEY; otherwise the auth user remains in Supabase
-    db.delete(user)
-    db.commit()
+    account_service.delete_user(db, user)

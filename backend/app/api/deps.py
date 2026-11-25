@@ -1,7 +1,7 @@
 """Shared API dependencies: DB session, authenticated user (local JWT or Supabase), admin guard."""
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -62,6 +62,9 @@ def _supabase_user(db: Session, claims: dict) -> User:
     return user
 
 
+SEEN_EVERY = timedelta(minutes=5)
+
+
 def current_user(payload: dict = Depends(current_token), db: Session = Depends(get_db)) -> User:
     if payload.get("jti") and db.get(RevokedToken, payload["jti"]) is not None:
         raise _unauthorized("Session has been logged out")
@@ -71,6 +74,19 @@ def current_user(payload: dict = Depends(current_token), db: Session = Depends(g
         user = db.get(User, int(payload["sub"]))
     if user is None or not user.is_active:
         raise _unauthorized("User not found or inactive")
+    if user.banned_at is not None:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, detail={
+            "code": "account_suspended",
+            "message": "This account has been suspended." + (f" Reason: {user.ban_reason}" if user.ban_reason else ""),
+        })
+    changed = False
+    if not user.is_admin and user.email.lower() in settings.admin_list:  # ADMIN_EMAILS also promotes existing accounts
+        user.is_admin, changed = True, True
+    now = datetime.now(timezone.utc)
+    if user.last_seen_at is None or now - utc(user.last_seen_at) > SEEN_EVERY:
+        user.last_seen_at, changed = now, True
+    if changed:
+        db.commit()
     return user
 
 

@@ -70,6 +70,16 @@ def make_user(client):
 
 
 @pytest.fixture()
+def admin(client):
+    """The admin account (admin@example.com is in ADMIN_EMAILS); created once, then signed in again."""
+    r = client.post("/api/auth/register", json={"email": "admin@example.com", "password": "Passw0rd!", "full_name": "Admin"})
+    if r.status_code == 409:
+        r = client.post("/api/auth/login", json={"email": "admin@example.com", "password": "Passw0rd!"})
+    assert r.status_code in (200, 201), r.text
+    return {"Authorization": f"Bearer {r.json()['access_token']}"}
+
+
+@pytest.fixture()
 def user(make_user):
     return make_user()
 

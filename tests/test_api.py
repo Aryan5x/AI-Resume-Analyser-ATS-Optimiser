@@ -168,9 +168,8 @@ def test_webhook_signature_and_duplicate_events(client, make_user):
     assert client.get("/api/subscriptions/current", headers=h).json()["tier"] == "pro"
 
 
-def test_refund_requires_admin_and_revokes_pro(client, make_user):
+def test_refund_requires_admin_and_revokes_pro(client, make_user, admin):
     h = make_user()
-    admin = make_user("admin@example.com")
     order = client.post("/api/payments/create-order", headers=h, json={"plan_code": "pro_monthly"}).json()
     client.post("/api/payments/verify", headers=h, json=client.post("/api/payments/dev/simulate", headers=h, json={"order_id": order["order_id"]}).json())
     pid = client.get("/api/payments/history", headers=h).json()[0]["id"]

@@ -40,6 +40,10 @@ export default function Auth() {
   const [view, setView] = useState(q.get("mode") === "reset" ? "reset" : "main");
   const [cfg, setCfg] = useState(null);
   const [cfgError, setCfgError] = useState("");
+  // set when the API refused a suspended account (lib/api.js); shown once
+  const [notice] = useState(() => {
+    try { const n = sessionStorage.getItem("resumeiq.notice"); sessionStorage.removeItem("resumeiq.notice"); return n || ""; } catch { return ""; }
+  });
   const [sb, setSb] = useState(null);
   const [form, setForm] = useState({ email: "", password: "", full_name: "" });
   const [showPw, setShowPw] = useState(false);
@@ -211,6 +215,7 @@ export default function Auth() {
                 <p className="text-2" style={{ margin: 0 }}>{up ? "Free to start. Upgrade to Pro when you need it" : "Your resumes, analyses and applications"}</p>
                 <Segmented id="auth" className="seg" value={mode} onChange={m => { setMode(m); setError(""); }}
                   options={[{ value: "signin", label: "Sign in" }, { value: "signup", label: "Create account" }]} />
+                {notice && <div className="alert danger"><Icon name="alert" /><div>{notice}</div></div>}
                 {cfgError && <div className="alert warning"><Icon name="alert" /><div>{cfgError}
                   <div className="mt-s"><button type="button" className="btn sm secondary" onClick={() => location.reload()}>Try again</button></div></div></div>}
                 {(sb || (!cfg && !cfgError)) && <>

@@ -37,9 +37,26 @@ class User(TimestampMixin, Base):
     target_role: Mapped[str | None] = mapped_column(String(120))
     target_company: Mapped[str | None] = mapped_column(String(120))
     experience_level: Mapped[str | None] = mapped_column(String(30))
+    # set by an administrator; a banned account is refused on every request (see api.deps.current_user)
+    banned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    ban_reason: Mapped[str | None] = mapped_column(String(300))
+    last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # updated at most every few minutes
 
     resumes: Mapped[list["Resume"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     subscriptions: Mapped[list["UserSubscription"]] = relationship(back_populates="user", cascade="all, delete-orphan")
+
+
+class AdminAuditLog(Base):
+    """Every action taken from the admin panel: who did what to whom, and when."""
+    __tablename__ = "admin_audit_log"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    admin_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    admin_email: Mapped[str] = mapped_column(String(255))  # kept even if the admin account is deleted later
+    action: Mapped[str] = mapped_column(String(60), index=True)
+    target_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    target_email: Mapped[str | None] = mapped_column(String(255))
+    details: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
 
 
 class RevokedToken(Base):
