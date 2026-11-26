@@ -128,41 +128,75 @@ class GeminiProvider(LLMProvider):
     """Google Gemini via the official `google-genai` SDK, with JSON-schema structured output."""
     name = "gemini"
 
-    def __init__(self, api_key: str | None, model: str, thinking_level: str | None, timeout: float):
+    BUSY = (429, 500, 502, 503, 504)  # worth trying the next model
+
+    def __init__(self, api_key: str | None, model: str, thinking_level: str | None, timeout: float,
+                 fallbacks: list[str] | None = None, patience: float = 30.0):
         from google import genai
         from google.genai import errors, types
         self._types, self._errors = types, errors
+        # one attempt per model: when a model is overloaded the next one in the chain answers sooner than a retry would
         http = types.HttpOptions(timeout=int(timeout * 1000),
-                                 retry_options=types.HttpRetryOptions(attempts=3, http_status_codes=[429, 500, 502, 503, 504]))
+                                 retry_options=types.HttpRetryOptions(attempts=1))
         # api_key=None lets the SDK resolve GEMINI_API_KEY / GOOGLE_API_KEY from the environment
         self.client = genai.Client(api_key=api_key, http_options=http) if api_key else genai.Client(http_options=http)
         self.model = model
+        self.fallbacks = [m for m in (fallbacks or []) if m and m != model]
         self.thinking_level = (thinking_level or "").upper() or None
+        self.timeout, self.patience = timeout, min(patience, timeout)
 
-    def generate_json(self, system: str, prompt: str, schema: dict, max_tokens: int = 16000) -> dict:
-        t, e = self._types, self._errors
-        config = t.GenerateContentConfig(
+    def _config(self, model: str, system: str, schema: dict, max_tokens: int, timeout: float):
+        t = self._types
+        # thinking_level is a Gemini 3 setting; 2.x models use a thinking budget, so they keep their default
+        use_level = self.thinking_level and not model.startswith("gemini-2")
+        return t.GenerateContentConfig(
             system_instruction=system,
             max_output_tokens=max_tokens,
             response_mime_type="application/json",
             response_json_schema=_strip_keys(schema),
-            thinking_config=t.ThinkingConfig(thinking_level=self.thinking_level) if self.thinking_level else None,
+            thinking_config=t.ThinkingConfig(thinking_level=self.thinking_level) if use_level else None,
             automatic_function_calling=t.AutomaticFunctionCallingConfig(disable=True),  # no tools are used
+            http_options=t.HttpOptions(timeout=int(timeout * 1000)),
         )
-        try:
-            resp = self.client.models.generate_content(model=self.model, contents=prompt, config=config)
-        except e.ClientError as exc:
-            if exc.code == 429:
-                raise LLMError("The AI provider is rate-limiting requests; try again shortly.") from exc
-            if exc.code in (401, 403) or "API_KEY" in str(exc):
-                raise LLMError("The AI provider rejected the configured credentials.") from exc
-            if exc.code == 404:
-                raise LLMError(f"Gemini model '{self.model}' was not found; check GEMINI_MODEL.") from exc
-            raise LLMError(f"The AI provider rejected the request: {exc.message}") from exc
-        except e.APIError as exc:
-            raise LLMError(f"AI provider error ({exc.code}).") from exc
-        except Exception as exc:  # noqa: BLE001 - network/timeouts surface as httpx errors
-            raise LLMError("Could not reach the AI provider.") from exc
+
+    def generate_json(self, system: str, prompt: str, schema: dict, max_tokens: int = 16000) -> dict:
+        e = self._errors
+        last: LLMError | None = None
+        resp = None
+        models = [self.model, *self.fallbacks]
+        for i, model in enumerate(models):
+            fallback = i > 0
+            # an overloaded model can hang for a minute before failing; give up on it sooner while backups remain
+            wait = self.timeout if i == len(models) - 1 else self.patience
+            try:
+                resp = self.client.models.generate_content(model=model, contents=prompt,
+                                                           config=self._config(model, system, schema, max_tokens, wait))
+                if fallback:
+                    log.info("Gemini %s was unavailable; answered with fallback %s", self.model, model)
+                break
+            except e.ClientError as exc:
+                if exc.code == 429:
+                    last = LLMError("The AI provider is rate-limiting requests; try again shortly.")
+                    continue
+                if exc.code in (401, 403) or "API_KEY" in str(exc):
+                    raise LLMError("The AI provider rejected the configured credentials.") from exc
+                if exc.code == 404:
+                    if not fallback:
+                        last = LLMError(f"Gemini model '{model}' was not found; check GEMINI_MODEL.")
+                    continue  # a missing model: try the next one
+                raise LLMError(f"The AI provider rejected the request: {exc.message}") from exc
+            except e.APIError as exc:
+                if exc.code in self.BUSY:
+                    log.warning("Gemini %s returned %s; trying the next model", model, exc.code)
+                    last = LLMError("The AI service is busy right now.")
+                    continue
+                raise LLMError(f"AI provider error ({exc.code}).") from exc
+            except Exception:  # noqa: BLE001 - network/timeouts surface as httpx errors
+                log.warning("Gemini %s could not be reached; trying the next model", model)
+                last = LLMError("Could not reach the AI provider.")
+                continue
+        if resp is None:
+            raise last or LLMError("Could not reach the AI provider.")
 
         feedback = getattr(resp, "prompt_feedback", None)
         if feedback is not None and getattr(feedback, "block_reason", None):
@@ -217,7 +251,9 @@ def get_provider() -> LLMProvider:
         if choice == "gemini":
             if settings.gemini_api_key or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"):
                 return GeminiProvider(settings.gemini_api_key, settings.gemini_model, settings.gemini_thinking_level,
-                                      settings.llm_timeout_seconds)
+                                      settings.llm_timeout_seconds,
+                                      [m.strip() for m in settings.gemini_fallback_models.split(",") if m.strip()],
+                                      settings.gemini_patience_seconds)
             return RuleBasedProvider("LLM_PROVIDER=gemini but no GEMINI_API_KEY is configured")
         if choice == "openai":
             if settings.openai_api_key:

@@ -79,12 +79,46 @@ def test_bad_responses_raise_llm_error(resp, message):
     (errors.ClientError(400, {"error": {"code": 400, "message": "API key not valid", "status": "INVALID_ARGUMENT",
                                         "details": [{"reason": "API_KEY_INVALID"}]}}), "credentials"),
     (errors.ClientError(404, {"error": {"code": 404, "message": "not found", "status": "NOT_FOUND"}}), "GEMINI_MODEL"),
-    (errors.ServerError(503, {"error": {"code": 503, "message": "overloaded", "status": "UNAVAILABLE"}}), r"\(503\)"),
+    (errors.ServerError(503, {"error": {"code": 503, "message": "overloaded", "status": "UNAVAILABLE"}}), "busy"),
     (ConnectionError("down"), "Could not reach"),
 ])
 def test_api_errors_map_to_friendly_llm_errors(exc, message):
     with pytest.raises(LLMError, match=message):
         _provider(exc).generate_json("s", "p", SCHEMA)
+
+
+class PerModel:
+    """Fake client whose answer depends on the model asked."""
+    def __init__(self, by_model):
+        self.by_model, self.calls = by_model, []
+
+    def generate_content(self, **kw):
+        self.calls.append(kw)
+        r = self.by_model[kw["model"]]
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+
+BUSY = errors.ServerError(503, {"error": {"code": 503, "message": "overloaded", "status": "UNAVAILABLE"}})
+GONE = errors.ClientError(404, {"error": {"code": 404, "message": "not found", "status": "NOT_FOUND"}})
+
+
+def test_overloaded_model_falls_back_to_the_next_one():
+    p = GeminiProvider("k", "gemini-3.8-flash", "low", timeout=5, fallbacks=["gemini-3.7-flash", "gemini-2.5-flash"])
+    p.client = type("C", (), {"models": PerModel({"gemini-3.8-flash": BUSY, "gemini-3.7-flash": GONE,
+                                                   "gemini-2.5-flash": _response('{"alternatives": []}')})})()
+    assert p.generate_json("s", "p", SCHEMA) == {"alternatives": []}
+    calls = p.client.models.calls
+    assert [c["model"] for c in calls] == ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-2.5-flash"]
+    assert calls[-1]["config"].thinking_config is None  # 2.x models don't take thinking_level
+
+
+def test_all_models_busy_raises_friendly_error():
+    p = GeminiProvider("k", "gemini-3.8-flash", "low", timeout=5, fallbacks=["gemini-3.7-flash"])
+    p.client = type("C", (), {"models": PerModel({"gemini-3.8-flash": BUSY, "gemini-3.7-flash": BUSY})})()
+    with pytest.raises(LLMError, match="busy"):
+        p.generate_json("s", "p", SCHEMA)
 
 
 def test_get_provider_selects_gemini_only_with_a_key(monkeypatch):

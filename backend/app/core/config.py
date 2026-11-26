@@ -44,6 +44,9 @@ class Settings(BaseSettings):
     anthropic_effort: str = "medium"
     gemini_api_key: str | None = None
     gemini_model: str = "gemini-3.8-flash"
+    # tried in order when the main model is overloaded (503), rate-limited or timing out
+    gemini_fallback_models: str = "gemini-3.7-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+    gemini_patience_seconds: float = 30.0  # wait this long on a model before trying the next (the last one gets the full timeout)
     gemini_thinking_level: str | None = "low"  # minimal | low | medium | high; empty = model default
     openai_api_key: str | None = None
     openai_model: str = "gpt-4o-mini"
