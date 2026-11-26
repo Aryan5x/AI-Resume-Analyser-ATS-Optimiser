@@ -133,7 +133,7 @@ class GeminiProvider(LLMProvider):
         from google.genai import errors, types
         self._types, self._errors = types, errors
         http = types.HttpOptions(timeout=int(timeout * 1000),
-                                 retry_options=types.HttpRetryOptions(attempts=3, http_status_codes=[429, 500, 503]))
+                                 retry_options=types.HttpRetryOptions(attempts=3, http_status_codes=[429, 500, 502, 503, 504]))
         # api_key=None lets the SDK resolve GEMINI_API_KEY / GOOGLE_API_KEY from the environment
         self.client = genai.Client(api_key=api_key, http_options=http) if api_key else genai.Client(http_options=http)
         self.model = model
