@@ -48,7 +48,7 @@ def evaluate(df: pd.DataFrame, s: np.ndarray) -> dict:
     gm = y != 1
     return {"spearman": float(spearmanr(s, y).statistic), "auc_good_vs_no": float(roc_auc_score(y[gm] == 2, s[gm])),
             "p_at_5": precision_at_k(df, s, 5), "mean_score_by_label": {int(k): float(v) for k, v in pd.Series(s).groupby(y).mean().items()}}
-t
+
 
 def search(train_val: pd.DataFrame, n: int = 4000, concentration: float = 40.0, seed: int = SEED) -> tuple[dict, float, list]:
     rng = np.random.default_rng(seed)
@@ -163,4 +163,3 @@ def _plot(va, weights, trace, rob):
 
 if __name__ == "__main__":
     run()
-//yeha
